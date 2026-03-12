@@ -27,6 +27,7 @@
       "@/providers/*": ["providers/*"],
       "@/services/*": ["services/*"],
       "@/styles/*": ["styles/*"],
+      "@/types/*": ["types/*"],
       "@/ui/*": ["ui/*"],
       "@/utils/*": ["utils/*"]
     }
