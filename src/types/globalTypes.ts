@@ -17,8 +17,10 @@ export interface EmptyResponse {
 
 export interface PaginatedResponse<T> {
   data: T[];
-  dataCount: number;
-  total: number;
-  page: number;
-  limit: number;
+  pagination: {
+    page: number;
+    limit: number;
+    totalPages: number;
+    totalItems: number;
+  };
 }
