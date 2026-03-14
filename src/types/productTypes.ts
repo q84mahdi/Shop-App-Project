@@ -5,7 +5,11 @@ export interface Product {
   title: string;
   description: string;
   slug: string;
-  category: string;
+  category: {
+    _id: string;
+    title: string;
+    englishTitle: string;
+  };
   imageLink: string;
   price: number;
   offPrice: number;
@@ -19,5 +23,12 @@ export interface Product {
   createdAt: string;
   updatedAt: string;
   quantity: number;
+  likesCount: number;
+  isLiked: boolean;
   imageLinkUrl: string;
+}
+
+export interface EditProductRequest {
+  id: string;
+  product: FormData;
 }
