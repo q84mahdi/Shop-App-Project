@@ -73,6 +73,9 @@ export interface Cart {
     description: string;
   };
 }
+export interface UserPayment extends Omit<Payment, "user"> {
+  user: string;
+}
 
 export interface UpdateProfileRequest {
   name: string;
@@ -84,5 +87,5 @@ export interface UpdateProfileRequest {
 export interface getUserInfoResponse {
   user: User;
   cart: Cart;
-  payments: Payment[];
+  payments: UserPayment[];
 }

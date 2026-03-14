@@ -1,4 +1,4 @@
-import { Cart } from "./authTypes";
+import { Cart, User } from "./authTypes";
 
 /* ---------- Payment ---------- */
 
@@ -11,7 +11,7 @@ export interface Payment {
   status: string;
   isPaid: boolean;
   authority: string;
-  user: string;
+  user: Pick<User, "_id" | "phoneNumber" | "email" | "name" | "avatarUrl">;
   paymentDate: string;
   cart: Cart;
   createdAt: string;
