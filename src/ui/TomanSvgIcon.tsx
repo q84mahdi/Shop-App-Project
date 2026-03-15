@@ -1,4 +1,8 @@
-function TomanSvgIcon({ className }) {
+interface TomanSvgIconProps {
+  className: string;
+}
+
+function TomanSvgIcon({ className }: TomanSvgIconProps) {
   return (
     <svg
       width="28"

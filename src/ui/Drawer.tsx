@@ -1,7 +1,13 @@
-import { useEffect, useState } from "react";
+import { MouseEventHandler, ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-function Drawer({ open, onClose, children }) {
+interface DrawerProps {
+  open: boolean;
+  onClose: MouseEventHandler<HTMLDivElement>;
+  children: ReactNode;
+}
+
+function Drawer({ open, onClose, children }: DrawerProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

@@ -1,6 +1,12 @@
+import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image";
 
-function Avatar({ src, size = 24 }) {
+interface AvatarProps {
+  src?: string | StaticImport | null;
+  size?: number;
+}
+
+function Avatar({ src, size = 24 }: AvatarProps) {
   return (
     <div
       style={{

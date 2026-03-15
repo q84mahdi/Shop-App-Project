@@ -1,9 +1,23 @@
-import { useEffect, useState } from "react";
+import { MouseEventHandler, ReactNode, useEffect, useState } from "react";
 import ButtonIcon from "./ButtonIcon";
 import { createPortal } from "react-dom";
 import { HiOutlineXMark } from "react-icons/hi2";
 
-function Modal({ title, description = "", open, onClose, children }) {
+interface ModalProps {
+  title: string;
+  description?: string;
+  open: boolean;
+  onClose: MouseEventHandler<HTMLDivElement | HTMLButtonElement>;
+  children: ReactNode;
+}
+
+function Modal({
+  title,
+  description = "",
+  open,
+  onClose,
+  children,
+}: ModalProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
