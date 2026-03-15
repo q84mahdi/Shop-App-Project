@@ -11,11 +11,12 @@ import { RiAdminLine } from "react-icons/ri";
 import ToggleThemeButton from "./ToggleThemeButton";
 
 function Header() {
-  const { isLoading, user, cart } = useGetUserInfo();
+  const { isLoading, data } = useGetUserInfo();
+  const { user, cart } = data || {};
 
   return (
     <header
-      className={`bg-background sticky top-0 z-50 mb-10 shadow-md shadow-secondary-100 transition-all duration-200 ${isLoading ? "opacity-70 blur-sm" : "opacity-100 blur-0"}`}
+      className={`sticky top-0 z-50 mb-10 bg-background shadow-md shadow-secondary-100 transition-all duration-200 ${isLoading ? "opacity-70 blur-sm" : "opacity-100 blur-0"}`}
     >
       <nav>
         <ul className="container flex items-center justify-between px-2 py-2 font-medium text-secondary-800 md:px-4 xl:max-w-screen-xl">
@@ -43,7 +44,7 @@ function Header() {
 
           <div className="md:gap-x- flex flex-row-reverse items-center justify-center gap-x-2 md:gap-x-4">
             <li>
-              {user.isActive ? (
+              {user && user.isActive ? (
                 <Link className="btn btn--outline block p-1.5" href="/profile">
                   <LuUserRound className="h-5 w-5" />
                 </Link>

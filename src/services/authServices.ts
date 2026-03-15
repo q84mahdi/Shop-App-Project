@@ -10,6 +10,7 @@ import {
   CheckOtpRequest,
   CompleteProfileRequest,
   GetOtpRequest,
+  getUserInfoResponse,
   UpdateProfileRequest,
 } from "@/types/authTypes";
 import { Payment } from "@/types/PaymentTypes";
@@ -65,8 +66,8 @@ export const updateProfileApi = async (
 
 export const getUserInfoApi = async (
   options?: AxiosRequestConfig,
-): Promise<EmptyResponse> => {
-  const res = await http.get<ApiResponse<EmptyResponse>>(
+): Promise<getUserInfoResponse> => {
+  const res = await http.get<ApiResponse<getUserInfoResponse>>(
     "/user/profile",
     options,
   );

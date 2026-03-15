@@ -1,10 +1,27 @@
 "use client";
 
+import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-function ImageCover({ src, width, height, fill = false, priority = false }) {
-  const [imgSrc, setImgSrc] = useState("/images/no-image.webp");
+interface ImageCoverProps {
+  src: string | StaticImport | null;
+  width: number;
+  height: number;
+  fill?: boolean;
+  priority?: boolean;
+}
+
+function ImageCover({
+  src,
+  width,
+  height,
+  fill = false,
+  priority = false,
+}: ImageCoverProps) {
+  const [imgSrc, setImgSrc] = useState<string | StaticImport>(
+    "/images/no-image.webp",
+  );
 
   useEffect(() => {
     if (src) {
@@ -12,7 +29,7 @@ function ImageCover({ src, width, height, fill = false, priority = false }) {
     } else {
       setImgSrc("/images/no-image.webp");
     }
-  }, []);
+  }, [src]);
 
   if (fill) {
     return (

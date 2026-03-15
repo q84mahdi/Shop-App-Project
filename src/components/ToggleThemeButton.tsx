@@ -4,7 +4,11 @@ import { useDarkMode } from "@/contexts/DarkModeContext";
 import { useEffect, useState } from "react";
 import { IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
 
-function ToggleThemeButton({ className = "" }) {
+interface ToggleThemeButtonProps {
+  className?: string;
+}
+
+function ToggleThemeButton({ className = "" }: ToggleThemeButtonProps) {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [mounted, setMounted] = useState(false);
 

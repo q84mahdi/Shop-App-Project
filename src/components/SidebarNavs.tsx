@@ -3,8 +3,19 @@
 import classNames from "classnames";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { JSX, MouseEventHandler } from "react";
 
-function SidebarNavs({ onClose, sidebarNavs }) {
+interface SidebarNavsProps {
+  onClose: MouseEventHandler<HTMLAnchorElement>;
+  sidebarNavs: {
+    id: number;
+    title: string;
+    icon: JSX.Element;
+    href: string;
+  }[];
+}
+
+function SidebarNavs({ onClose, sidebarNavs }: SidebarNavsProps) {
   const pathname = usePathname();
 
   return (

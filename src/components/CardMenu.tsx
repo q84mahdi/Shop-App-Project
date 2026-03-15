@@ -1,14 +1,21 @@
 "use client";
 
+import { Product } from "@/types/productTypes";
 import ProductCard from "app/(Main)/products/_components/ProductCard";
 import Link from "next/link";
-import React, { useRef } from "react";
+import { MouseEventHandler, useRef } from "react";
 import { GoArrowLeft } from "react-icons/go";
 
-function CardMenu({ products, query, title }) {
-  const containerRef = useRef(null);
+interface CardMenuProps {
+  products: Product[];
+  query: string;
+  title: string;
+}
+
+function CardMenu({ products, query, title }: CardMenuProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const velocity = useRef({ x: 0, y: 0 });
-  const rafId = useRef(null);
+  const rafId = useRef<number | null>(null);
 
   const stopInertia = () => {
     if (rafId.current) cancelAnimationFrame(rafId.current);
@@ -35,9 +42,12 @@ function CardMenu({ products, query, title }) {
     }
   };
 
-  const handleMouseDown = (e) => {
+  const handleMouseDown: MouseEventHandler<HTMLDivElement> = (e) => {
     const container = containerRef.current;
     stopInertia(); // وقتی کاربر دوباره کلیک کرد، اینرسی قبلی رو متوقف کن
+
+    if (!container) return;
+
     container.isDown = true;
     container.startX = e.pageX - container.offsetLeft;
     container.startY = e.pageY - container.offsetTop;
@@ -49,18 +59,27 @@ function CardMenu({ products, query, title }) {
 
   const handleMouseLeave = () => {
     const container = containerRef.current;
+
+    if (!container) return;
+
     container.isDown = false;
     inertiaScroll();
   };
 
   const handleMouseUp = () => {
     const container = containerRef.current;
+
+    if (!container) return;
+
     container.isDown = false;
     inertiaScroll();
   };
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove: MouseEventHandler<HTMLDivElement> = (e) => {
     const container = containerRef.current;
+
+    if (!container) return;
+
     if (!container.isDown) return;
     e.preventDefault();
 
