@@ -1,6 +1,15 @@
+import { ComponentProps } from "react";
+import { FieldErrors, FieldValues, Path } from "react-hook-form";
 import { FiDownload } from "react-icons/fi";
 
-function FileInput({
+interface FileInputProps<T extends FieldValues>
+  extends Omit<ComponentProps<"input">, "name" | "type"> {
+  label: string;
+  name: Path<T>;
+  errors: FieldErrors<T>;
+}
+
+function FileInput<T extends FieldValues>({
   label,
   name,
   value,
@@ -9,7 +18,7 @@ function FileInput({
   errors,
   className,
   ...rest
-}) {
+}: FileInputProps<T>) {
   const inputError = errors?.[name];
   const hasError = !!(errors && inputError);
 
@@ -37,7 +46,7 @@ function FileInput({
 
       {hasError && (
         <span className="mt-2 block text-xs text-red-600">
-          {inputError?.message}
+          {inputError?.message?.toString()}
         </span>
       )}
     </div>

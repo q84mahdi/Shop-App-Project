@@ -1,13 +1,27 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Controller } from "react-hook-form";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
 const Select = dynamic(() => import("react-select"), { ssr: false });
 
 import "@/styles/select-input-override.css";
 
-const RHFSelect = ({
+interface RHFSelectProps<T extends FieldValues> {
+  label: string;
+  name: Path<T>;
+  control: Control<T>;
+  placeholder: string;
+  isRequired?: boolean;
+  options: {
+    value: string | number;
+    label: string;
+  }[];
+  className?: string;
+  isMulti?: boolean;
+}
+
+function RHFSelect<T extends FieldValues>({
   label,
   name,
   control,
@@ -16,7 +30,7 @@ const RHFSelect = ({
   options,
   className = "",
   isMulti = false,
-}) => {
+}: RHFSelectProps<T>) {
   return (
     <div className={`textField relative ${className}`}>
       <label htmlFor={name} className="block text-secondary-700">
@@ -56,6 +70,6 @@ const RHFSelect = ({
       />
     </div>
   );
-};
+}
 
 export default RHFSelect;

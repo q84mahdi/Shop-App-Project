@@ -1,8 +1,25 @@
 "use client";
 
+import { ChangeEventHandler } from "react";
 import { FaCheck } from "react-icons/fa";
 
-export const CustomCheckbox = ({ id, name, value, label, checked, onChange }) => {
+interface CustomCheckboxProps {
+  id: string;
+  name: string;
+  value: string;
+  label: string;
+  checked: boolean;
+  onChange: ChangeEventHandler<HTMLInputElement>;
+}
+
+export const CustomCheckbox = ({
+  id,
+  name,
+  value,
+  label,
+  checked,
+  onChange,
+}: CustomCheckboxProps) => {
   return (
     <label
       htmlFor={id}

@@ -1,4 +1,23 @@
-function RHFTextarea({
+import { ComponentProps } from "react";
+import {
+  FieldErrors,
+  FieldValues,
+  Path,
+  RegisterOptions,
+  UseFormRegister,
+} from "react-hook-form";
+
+interface RHFTextareaProps<T extends FieldValues>
+  extends Omit<ComponentProps<"textarea">, "name"> {
+  label: string;
+  name: Path<T>;
+  register: UseFormRegister<T>;
+  isRequired?: boolean;
+  errors: FieldErrors<T>;
+  validationSchema?: RegisterOptions<T, Path<T>>;
+}
+
+function RHFTextarea<T extends FieldValues>({
   label,
   name,
   dir = "rtl",
@@ -9,7 +28,7 @@ function RHFTextarea({
   className = "",
   rows = 4,
   ...rest
-}) {
+}: RHFTextareaProps<T>) {
   const inputError = errors?.[name];
   const hasError = !!(errors && inputError);
 
@@ -31,7 +50,7 @@ function RHFTextarea({
 
       {hasError && (
         <span className="block text-xs text-red-600">
-          {inputError?.message}
+          {inputError?.message?.toString()}
         </span>
       )}
     </div>

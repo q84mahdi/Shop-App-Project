@@ -1,18 +1,27 @@
 "use client";
 
-import { Controller } from "react-hook-form";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
 import DatePicker, { DateObject } from "react-multi-date-picker";
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
 
-export default function RHFDatePicker({
+interface RHFDatePickerProps<T extends FieldValues> {
+  control: Control<T>;
+  name: Path<T>;
+  label: string;
+  placeholder: string;
+  className?: string;
+  isRequired: boolean;
+}
+
+export default function RHFDatePicker<T extends FieldValues>({
   control,
   name,
   label,
   placeholder,
   className = "",
   isRequired,
-}) {
+}: RHFDatePickerProps<T>) {
   return (
     <div className={`textField relative ${className}`}>
       <label htmlFor={name} className="block text-secondary-700">
@@ -32,7 +41,7 @@ export default function RHFDatePicker({
               locale={persian_fa}
               calendarPosition="bottom-center"
               inputClass={`textField__input ${fieldState.error ? "textField--invalid" : ""} placeholder:text-secondary-600`}
-              containerClass="w-full"
+              containerClassName="w-full"
               placeholder={placeholder}
             />
 

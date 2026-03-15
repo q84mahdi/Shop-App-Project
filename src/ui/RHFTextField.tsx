@@ -1,4 +1,23 @@
-function RHFTextField({
+import { ComponentProps } from "react";
+import {
+  FieldErrors,
+  FieldValues,
+  Path,
+  RegisterOptions,
+  UseFormRegister,
+} from "react-hook-form";
+
+interface RHFTextFieldProps<T extends FieldValues>
+  extends Omit<ComponentProps<"input">, "name"> {
+  label: string;
+  name: Path<T>;
+  register: UseFormRegister<T>;
+  isRequired?: boolean;
+  errors: FieldErrors<T>;
+  validationSchema?: RegisterOptions<T, Path<T>>;
+}
+
+function RHFTextField<T extends FieldValues>({
   type = "text",
   label,
   name,
@@ -9,7 +28,7 @@ function RHFTextField({
   validationSchema = {},
   className = "",
   ...rest
-}) {
+}: RHFTextFieldProps<T>) {
   const inputError = errors?.[name];
   const hasError = !!(errors && inputError);
 
@@ -32,7 +51,7 @@ function RHFTextField({
 
       {hasError && (
         <span className="block text-xs text-red-600">
-          {inputError?.message}
+          {inputError?.message?.toString()}
         </span>
       )}
     </div>

@@ -1,8 +1,25 @@
 "use client";
 
+import { ChangeEventHandler } from "react";
 import { FaCircle } from "react-icons/fa";
 
-export const CustomRadio = ({ id, label, name, value, checked, onChange }) => {
+interface CustomRadioProps {
+  id: string;
+  label: string;
+  name: string;
+  value: string;
+  checked: boolean;
+  onChange: ChangeEventHandler<HTMLInputElement>;
+}
+
+export const CustomRadio = ({
+  id,
+  label,
+  name,
+  value,
+  checked,
+  onChange,
+}: CustomRadioProps) => {
   return (
     <label
       htmlFor={id}
