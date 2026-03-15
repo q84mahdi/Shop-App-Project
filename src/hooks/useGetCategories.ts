@@ -4,25 +4,21 @@ import {
 } from "@/services/categoriesServices";
 import { useQuery } from "@tanstack/react-query";
 
-export function useGetCategories(queries) {
-  const { isLoading, data } = useQuery({
+/* ---------- Get Categories Hook ---------- */
+
+export function useGetCategories(queries?: string) {
+  return useQuery({
     queryKey: ["categories", queries],
     queryFn: () => getCategoriesApi(queries),
   });
-
-  const { categories, pagination } = data || {};
-
-  return { isLoading, categories, pagination };
 }
 
-export function useGetCategory(id) {
-  const { isLoading, data } = useQuery({
+/* ---------- Get Category Hook ---------- */
+
+export function useGetCategory(id: string) {
+  return useQuery({
     queryKey: ["single-category", id],
     queryFn: () => getCategoryApi(id),
     enabled: !!id,
   });
-
-  const { category } = data || {};
-
-  return { isLoading, category };
 }

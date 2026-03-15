@@ -3,12 +3,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
+/* ---------- Logout Hook ---------- */
+
 export default function useLogout() {
   const queryClient = useQueryClient();
-
   const router = useRouter();
 
-  const { isPending, mutate: logout } = useMutation({
+  return useMutation({
     mutationFn: logoutApi,
 
     onSuccess: () => {
@@ -20,11 +21,9 @@ export default function useLogout() {
     },
 
     onError: (error) => {
-      toast.error(
-        error?.response?.data?.message || "خطا در خروج از حساب کاربری",
-      );
+      const message =
+        error instanceof Error ? error.message : "خطا در خروج از حساب کاربری";
+      toast.error(message);
     },
   });
-
-  return { isPending, logout };
 }

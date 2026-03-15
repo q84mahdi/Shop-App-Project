@@ -16,7 +16,7 @@ export const getUsersApi = async (
 };
 
 export const getUserApi = async (
-  id: number,
+  id: string,
   options?: AxiosRequestConfig,
 ): Promise<{ user: Omit<User, "cart"> }> => {
   const res = await http.get<ApiResponse<{ user: Omit<User, "cart"> }>>(
