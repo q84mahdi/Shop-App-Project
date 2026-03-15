@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { FormEventHandler } from "react";
 import { IoSearchOutline } from "react-icons/io5";
 
 function SearchBox() {
@@ -8,14 +9,15 @@ function SearchBox() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const formSubmit = (e) => {
+  const formSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
 
-    const searchValue = e.target.search.value;
+    const searchValue: string = (e.target as EventTarget & HTMLFormElement)
+      .search.value;
 
     const newParams = new URLSearchParams(searchParams.toString());
 
-    newParams.set("page", 1);
+    newParams.set("page", "1");
 
     if (searchValue) {
       newParams.set("search", searchValue);

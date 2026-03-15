@@ -1,8 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ReactNode } from "react";
 
-function BackButton({ children, className = "" }) {
+interface BackButtonProps {
+  children: ReactNode;
+  className?: string;
+}
+
+function BackButton({ children, className = "" }: BackButtonProps) {
   const { back } = useRouter();
 
   return (

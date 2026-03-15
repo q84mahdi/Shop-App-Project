@@ -12,13 +12,13 @@ function SortButton() {
   const [open, setOpen] = useState(false);
   const [sortValue, setSortValue] = useState("desc");
 
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    const handleClickOutside = (event: MouseEvent) => {
       if (
         containerRef.current &&
-        !containerRef.current.contains(event.target)
+        !containerRef.current.contains(event.target as Node)
       ) {
         setOpen(false);
       }

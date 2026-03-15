@@ -1,3 +1,5 @@
+import { ComponentProps } from "react";
+
 const btnType = {
   primary:
     "bg-primary-100 text-primary-700 hover:bg-primary-900 hover:text-primary-100",
@@ -11,9 +13,21 @@ const btnType = {
   danger: "bg-transparent text-error hover:bg-error/20",
 
   text: "text-secondary-700 hover:text-secondary-900",
-};
+} as const;
 
-function ButtonIcon({ children, onClick, className, varient, ...rest }) {
+type Varient = keyof typeof btnType;
+
+interface ButtonIconProps extends ComponentProps<"button"> {
+  varient?: Varient;
+}
+
+function ButtonIcon({
+  children,
+  onClick,
+  className,
+  varient = "primary",
+  ...rest
+}: ButtonIconProps) {
   return (
     <button
       onClick={onClick}
