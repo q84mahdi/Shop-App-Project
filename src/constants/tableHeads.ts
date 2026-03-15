@@ -1,3 +1,4 @@
+/* ---------- User Payments Table Heads ---------- */
 export const userPaymentsTHeads = [
   {
     id: 1,
@@ -30,6 +31,7 @@ export const userPaymentsTHeads = [
   },
 ];
 
+/* ---------- Users Table Heads ---------- */
 export const usersTHeads = [
   {
     id: 1,
@@ -61,6 +63,7 @@ export const usersTHeads = [
   },
 ];
 
+/* ---------- Products Table Heads ---------- */
 export const productsTHeads = [
   {
     id: 1,
@@ -99,6 +102,7 @@ export const productsTHeads = [
   },
 ];
 
+/* ---------- Categories Table Heads ---------- */
 export const categoriesTHeads = [
   {
     id: 1,
@@ -130,6 +134,7 @@ export const categoriesTHeads = [
   },
 ];
 
+/* ---------- Payments Table Heads ---------- */
 export const paymentsTHeads = [
   {
     id: 1,
@@ -166,6 +171,7 @@ export const paymentsTHeads = [
   },
 ];
 
+/* ---------- Coupons Table Heads ---------- */
 export const couponsTHeads = [
   {
     id: 1,

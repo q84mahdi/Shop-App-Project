@@ -1,5 +1,6 @@
 import * as yup from "yup";
 
+/* ---------- Send Otp Schema ---------- */
 export const SendOtpSchema = yup
   .object({
     phoneNumber: yup
@@ -9,6 +10,7 @@ export const SendOtpSchema = yup
   })
   .required();
 
+/* ---------- Complete Profile Schema ---------- */
 export const CompleteProfileSchema = yup
   .object({
     userName: yup
@@ -19,6 +21,7 @@ export const CompleteProfileSchema = yup
   })
   .required();
 
+/* ---------- User Info Schema ---------- */
 export const UserInfoSchema = yup
   .object({
     phoneNumber: yup
@@ -37,6 +40,7 @@ export const UserInfoSchema = yup
   })
   .required();
 
+/* ---------- Product Schema ---------- */
 export const ProductSchema = yup
   .object({
     title: yup
@@ -79,10 +83,8 @@ export const ProductSchema = yup
       .test("not-zero", "موجودی نمی‌تواند ۰ باشد.", (value) => value !== "0"),
 
     imageLink: yup
-      .mixed()
-      .test("required", "عکس محصول الزامی است.", (value) => {
-        return value;
-      })
+      .mixed<File>()
+      .required("عکس محصول الزامی است.")
       .test("fileSize", "حجم فایل باید کمتر از 2 مگابایت باشد.", (value) => {
         return value && value.size <= 2 * 1024 * 1024;
       })
@@ -107,6 +109,7 @@ export const ProductSchema = yup
   })
   .required();
 
+/* ---------- Category Schema ---------- */
 export const CategorySchema = yup
   .object({
     title: yup
@@ -138,6 +141,7 @@ export const CategorySchema = yup
   })
   .required();
 
+/* ---------- Coupon Schema ---------- */
 export const CouponSchema = yup
   .object({
     code: yup

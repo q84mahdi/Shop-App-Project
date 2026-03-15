@@ -1,5 +1,7 @@
 import LocalFont from "next/font/local";
 
+/* ---------- Font Definition ---------- */
+
 const vazirFont = LocalFont({
   src: [
     {
