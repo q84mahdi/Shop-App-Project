@@ -1,12 +1,28 @@
 "use client";
 
 import getFromLocalStorage from "@/utils/getFromLocalStorage";
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
-const DarkModeContext = createContext();
+/* ---------- Types Definition ---------- */
+interface DarkModeContextType {
+  isDarkMode: boolean;
+  toggleDarkMode: () => void;
+}
 
-export function DarkModeProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
+/* ---------- Data initialization ---------- */
+const DarkModeContext = createContext<DarkModeContextType>(
+  {} as DarkModeContextType,
+);
+
+/* ---------- Provider Component ---------- */
+export function DarkModeProvider({ children }: { children: ReactNode }) {
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     const storedValue = getFromLocalStorage("isDarkMode");
 
     return storedValue
@@ -36,6 +52,7 @@ export function DarkModeProvider({ children }) {
   );
 }
 
+/* ---------- Custom Hook ---------- */
 export function useDarkMode() {
   const context = useContext(DarkModeContext);
 
