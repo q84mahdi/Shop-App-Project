@@ -1,4 +1,4 @@
-const getFromLocalStorage = (key) => {
+const getFromLocalStorage = (key: string) => {
   if (!key || typeof window === "undefined") {
     return "";
   }
