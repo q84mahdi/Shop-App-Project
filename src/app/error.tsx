@@ -3,7 +3,12 @@
 import Header from "@/components/Header";
 import { HiArrowPath } from "react-icons/hi2";
 
-function Error({ error, reset }) {
+interface ErrorProps {
+  error: Error & { digest?: string };
+  reset: () => void;
+}
+
+function Error({ error, reset }: ErrorProps) {
   return (
     <div className="h-screen">
       <Header />
