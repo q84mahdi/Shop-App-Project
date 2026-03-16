@@ -1,7 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import middlewareAuth from "./utils/middlewareAuth";
 
-export async function middleware(req) {
+export async function middleware(req: NextRequest) {
   const url = req.url;
   const { pathname } = req.nextUrl;
 
