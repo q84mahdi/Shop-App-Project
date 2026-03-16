@@ -1,5 +1,5 @@
 interface TomanSvgIconProps {
-  className: string;
+  className?: string;
 }
 
 function TomanSvgIcon({ className }: TomanSvgIconProps) {

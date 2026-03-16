@@ -11,8 +11,13 @@ export const metadata = {
 
 export const revalidate = 60;
 
-async function ProductsPage(props) {
-  const searchParams = await props.searchParams;
+interface ProductsPageProps {
+  searchParams: Promise<Record<string, any>>;
+}
+
+async function ProductsPage({ searchParams }: ProductsPageProps) {
+  const resolvedSearchParams = await searchParams;
+
   return (
     <div className="px-4 lg:px-6">
       <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-center">
@@ -36,7 +41,7 @@ async function ProductsPage(props) {
 
         <div className="col-span-12 lg:col-span-9">
           <Suspense fallback={<Loader />}>
-            <ProductsList searchParams={searchParams} />
+            <ProductsList searchParams={resolvedSearchParams} />
           </Suspense>
         </div>
       </div>

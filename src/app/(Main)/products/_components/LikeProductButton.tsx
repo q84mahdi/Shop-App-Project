@@ -9,22 +9,34 @@ import { AiFillLike, AiOutlineLike } from "react-icons/ai";
 import { toPersianNumbers } from "@/utils/changeNumbers";
 import { useGetUserInfo } from "@/hooks/useGetUsers";
 
-function LikeProductButton({ id, likesCount }) {
-  const { isLiking, likeProduct } = useLikeProduct();
-  const { user } = useGetUserInfo();
+interface LikeProductButtonProps {
+  id: string;
+  likesCount: number;
+  isLiked?: boolean;
+}
+
+function LikeProductButton({
+  id,
+  likesCount,
+  isLiked = false,
+}: LikeProductButtonProps) {
+  const [isLike, setIsLike] = useState(isLiked);
   const router = useRouter();
 
-  const [isLike, setIsLike] = useState(false);
+  const { isPending: isLiking, mutateAsync: likeProduct } = useLikeProduct();
+  const { data } = useGetUserInfo();
+  const { user } = data || {};
 
   useEffect(() => {
     if (user && user.likedProducts) {
       const isLiked = user.likedProducts.includes(id);
       setIsLike(isLiked);
     }
-  }, [user]);
+  }, [user, id]);
 
   const handleLikeClick = async () => {
-    if (!user.isActive) return toast.error("لطفا وارد حساب کاربری خود شوید.");
+    if (!user || (user && !user.isActive))
+      return toast.error("لطفا وارد حساب کاربری خود شوید.");
 
     try {
       const { message } = await likeProduct(id);
@@ -32,7 +44,9 @@ function LikeProductButton({ id, likesCount }) {
       setIsLike(!isLike);
       router.refresh();
     } catch (error) {
-      toast.error(error?.respone?.data?.message || "خطا در لایک کردن محصول");
+      const message =
+        error instanceof Error ? error.message : "خطا در لایک کردن محصول";
+      toast.error(message);
     }
   };
 

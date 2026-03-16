@@ -5,8 +5,13 @@ import {
 } from "@/utils/changeNumbers";
 import AddToCartButton from "./AddToCartButton";
 import ImageCover from "@/components/ImageCover";
+import { Product } from "@/types/productTypes";
 
-function ProductDetails({ product }) {
+interface ProductDetailsProps {
+  product: Product;
+}
+
+function ProductDetails({ product }: ProductDetailsProps) {
   return (
     <div className="relative mb-44 flex w-full flex-col items-start justify-between gap-8 text-black md:flex-row-reverse">
       <div className="flex w-full flex-col gap-6 md:w-2/5">

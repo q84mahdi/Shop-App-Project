@@ -7,8 +7,13 @@ import TomanSvgIcon from "@/ui/TomanSvgIcon";
 import AddToCartButton from "./AddToCartButton";
 import LikeProductButton from "./LikeProductButton";
 import ImageCover from "@/components/ImageCover";
+import { Product } from "@/types/productTypes";
 
-function ProductCard({ product }) {
+interface ProductCardProps {
+  product: Product;
+}
+
+function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="flex h-full min-h-32 flex-col justify-between rounded-lg border border-secondary-200 p-2 shadow-md">
       <div className="mb-4 flex items-start justify-between gap-4">

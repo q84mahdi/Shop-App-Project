@@ -4,13 +4,18 @@ import { cookies } from "next/headers";
 import toStringCookies from "@/utils/toStringCookies";
 import queryString from "query-string";
 import Pagination from "@/ui/Pagination";
+import { AxiosRequestConfig } from "axios";
 
-async function ProductsList({ searchParams }) {
+interface ProductsListProps {
+  searchParams: Record<string, any>;
+}
+
+async function ProductsList({ searchParams }: ProductsListProps) {
   const cookieStore = await cookies();
-  const strCookies = toStringCookies(cookieStore);
+  const strCookies = toStringCookies(cookieStore) as AxiosRequestConfig;
 
-  const { products, pagination } = await getProductsApi(
-    queryString.stringify(await searchParams),
+  const { data: products, pagination } = await getProductsApi(
+    queryString.stringify(searchParams),
     strCookies,
   );
 
@@ -28,7 +33,7 @@ async function ProductsList({ searchParams }) {
       </div>
 
       <div className="mt-6 flex items-center justify-center">
-        <Pagination pagination={pagination} />
+        <Pagination totalPages={pagination.totalPages} />
       </div>
     </div>
   );

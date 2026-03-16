@@ -3,7 +3,7 @@
 import useCreateQueryString from "@/hooks/useCreateQueryString";
 import { CustomRadio } from "@/ui/CustomRadio";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { ChangeEventHandler, useEffect, useState } from "react";
 
 const filters = [
   {
@@ -31,7 +31,7 @@ function ProductsSort() {
 
   const [selected, setSelected] = useState(searchParams.get("order") || "desc");
 
-  const radioHandler = (e) => {
+  const radioHandler: ChangeEventHandler<HTMLInputElement> = (e) => {
     const sortValue = e.target.value;
     setSelected(sortValue);
     router.push(`${pathname}?${createQueryString("order", sortValue)}`);

@@ -4,17 +4,17 @@ import http from "./httpServices";
 /* ---------- Cart API ---------- */
 
 export const addToCartApi = async (id: string): Promise<EmptyResponse> => {
-  const res = await http.post<ApiResponse<EmptyResponse>, string>(
+  const res = await http.post<ApiResponse<EmptyResponse>, { id: string }>(
     "/cart/add",
-    id,
+    { id },
   );
   return res.data.data;
 };
 
 export const removeFromCartApi = async (id: string): Promise<EmptyResponse> => {
-  const res = await http.post<ApiResponse<EmptyResponse>, string>(
+  const res = await http.post<ApiResponse<EmptyResponse>, { id: string }>(
     "/cart/remove",
-    id,
+    { id },
   );
   return res.data.data;
 };

@@ -1,16 +1,20 @@
 "use client";
 
 import useCreateQueryString from "@/hooks/useCreateQueryString";
+import { Category } from "@/types/categoryTypes";
 import { CustomCheckbox } from "@/ui/CustomCheckbox";
 import {
-  notFound,
   usePathname,
   useRouter,
   useSearchParams,
 } from "next/navigation";
-import { useEffect, useState } from "react";
+import { ChangeEventHandler, useEffect, useState } from "react";
 
-function ProductsFilter({ categories }) {
+interface ProductsFilterProps {
+  categories: Category[];
+}
+
+function ProductsFilter({ categories }: ProductsFilterProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -20,17 +24,21 @@ function ProductsFilter({ categories }) {
     searchParams.get("category")?.split(",") || [],
   );
 
-  const checkboxHandler = (e) => {
+  const checkboxHandler: ChangeEventHandler<HTMLInputElement> = (e) => {
     const categoryValue = e.target.value;
 
     if (selectedCategories.includes(categoryValue)) {
       const categories = selectedCategories.filter((c) => c !== categoryValue);
       setSelectedCategories(categories);
-      router.push(`${pathname}?${createQueryString("category", categories)}`);
+      router.push(
+        `${pathname}?${createQueryString("category", categories.toString())}`,
+      );
     } else {
       const categories = [...selectedCategories, categoryValue];
       setSelectedCategories(categories);
-      router.push(`${pathname}?${createQueryString("category", categories)}`);
+      router.push(
+        `${pathname}?${createQueryString("category", categories.toString())}`,
+      );
     }
   };
 

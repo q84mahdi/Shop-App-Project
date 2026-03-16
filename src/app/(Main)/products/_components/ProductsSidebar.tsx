@@ -3,7 +3,7 @@ import ProductsSort from "./ProductsSort";
 import { getCategoriesApi } from "@/services/categoriesServices";
 
 async function ProductsSidebar() {
-  const {categories} = await getCategoriesApi();
+  const { data: categories } = await getCategoriesApi();
 
   return (
     <div>

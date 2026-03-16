@@ -8,10 +8,15 @@ import { usePathname } from "next/navigation";
 import { useGetUserInfo } from "@/hooks/useGetUsers";
 import CartActions from "app/(Main)/cart/_components/CartActions";
 
-function AddToCartButton({ id }) {
+interface AddToCartButtonProps {
+  id: string;
+}
+
+function AddToCartButton({ id }: AddToCartButtonProps) {
   const pathname = usePathname();
-  const { isAdding, addToCart } = useAddToCart();
-  const { user, cart } = useGetUserInfo();
+  const { isPending: isAdding, mutateAsync: addToCart } = useAddToCart();
+  const { data } = useGetUserInfo();
+  const { user, cart } = data || {};
 
   const [quantity, setQuantity] = useState(0);
   const [isInCart, setIsInCart] = useState(false);
@@ -33,13 +38,13 @@ function AddToCartButton({ id }) {
     if (!user?.isActive) return toast.error("لطفا وارد حساب کاربری خود شوید.");
 
     try {
-      const { message } = await addToCart({ productId: id });
+      const { message } = await addToCart(id);
       toast.success(message);
       setIsInCart(true);
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message || "خطا در افزودن به سبد خرید",
-      );
+      const message =
+        error instanceof Error ? error.message : "خطا در افزودن به سبد خرید";
+      toast.error(message);
     }
   };
 
