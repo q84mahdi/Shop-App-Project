@@ -1,7 +1,8 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { ReactNode } from "react";
 
-function MainLayout({ children }) {
+function MainLayout({ children }: { children: ReactNode }) {
   return (
     <div>
       <Header />

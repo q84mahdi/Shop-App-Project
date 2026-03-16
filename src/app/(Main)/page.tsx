@@ -7,6 +7,7 @@ import { BsTabletLandscape } from "react-icons/bs";
 import { CiHeadphones, CiLaptop, CiMobile3 } from "react-icons/ci";
 import { LuMousePointerClick } from "react-icons/lu";
 import CardMenu from "@/components/CardMenu";
+import { AxiosRequestConfig } from "axios";
 
 export const metadata = {
   title: "خانه",
@@ -15,13 +16,10 @@ export const metadata = {
 
 export default async function Home() {
   const cookieStore = await cookies();
-  const strCookies = toStringCookies(cookieStore);
+  const strCookies = toStringCookies(cookieStore) as AxiosRequestConfig;
 
-  const { products: lastProducts } = await getProductsApi(
-    "order=desc",
-    strCookies,
-  );
-  const { products: popularProducts } = await getProductsApi(
+  const { data: lastProducts } = await getProductsApi("order=desc", strCookies);
+  const { data: popularProducts } = await getProductsApi(
     "order=popular",
     strCookies,
   );
