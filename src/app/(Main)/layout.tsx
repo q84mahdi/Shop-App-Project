@@ -4,13 +4,13 @@ import { ReactNode } from "react";
 
 function MainLayout({ children }: { children: ReactNode }) {
   return (
-    <div>
+    <>
       <Header />
 
-      <div className="container h-full xl:max-w-screen-xl">{children}</div>
+      <main className="container h-full xl:max-w-screen-xl">{children}</main>
 
       <Footer />
-    </div>
+    </>
   );
 }
 export default MainLayout;
