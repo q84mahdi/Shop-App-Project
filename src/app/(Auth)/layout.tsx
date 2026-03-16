@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
+import { ReactNode } from "react";
 
-function AuthLayout({ children }) {
+function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div>
       <Header />

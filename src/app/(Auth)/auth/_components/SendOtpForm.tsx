@@ -6,19 +6,28 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import SvgLoaderComponent from "@/ui/SvgLoaderComponent";
 import { SendOtpSchema } from "@/constants/validationSchemas";
 
-function SendOtpForm({ onSendOtp, isSending }) {
+interface SendOtpFormValues {
+  phoneNumber: string;
+}
+
+interface SendOtpFormProps {
+  onSendOtp: (phoneNumber: string) => Promise<void>;
+  isSending: boolean;
+}
+
+function SendOtpForm({ onSendOtp, isSending }: SendOtpFormProps) {
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm({
+  } = useForm<SendOtpFormValues>({
     resolver: yupResolver(SendOtpSchema),
     mode: "onTouched",
   });
 
-  const onSubmit = (values) => {
-    onSendOtp(values);
+  const onSubmit = (values: SendOtpFormValues) => {
+    onSendOtp(values.phoneNumber);
 
     reset();
   };

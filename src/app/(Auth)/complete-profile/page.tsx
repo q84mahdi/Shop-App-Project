@@ -9,22 +9,28 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { CompleteProfileSchema } from "@/constants/validationSchemas";
 
+interface CompleteProfileFormValues {
+  userName: string;
+  email: string;
+}
+
 function CompleteProfilePage() {
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm({
+  } = useForm<CompleteProfileFormValues>({
     resolver: yupResolver(CompleteProfileSchema),
     mode: "onTouched",
   });
 
-  const { isCompleting, completeProfile } = useCompleteProfile();
+  const { isPending: isCompleting, mutateAsync: completeProfile } =
+    useCompleteProfile();
 
   const router = useRouter();
 
-  const onSubmit = async (values) => {
+  const onSubmit = async (values: CompleteProfileFormValues) => {
     try {
       const { message } = await completeProfile({
         name: values.userName,
@@ -34,7 +40,9 @@ function CompleteProfilePage() {
       router.replace("/profile");
       reset();
     } catch (error) {
-      toast.error(error?.response?.data?.message);
+      const message =
+        error instanceof Error ? error.message : "خطا در تکمیل اطلاعات";
+      toast.error(message);
     }
   };
 

@@ -1,11 +1,20 @@
 "use client";
 
+import { EmptyResponse } from "@/types/globalTypes";
 import SvgLoaderComponent from "@/ui/SvgLoaderComponent";
 import { toPersianNumbers } from "@/utils/changeNumbers";
-import { useEffect, useState } from "react";
+import { FormEventHandler, useEffect, useState } from "react";
 import OTPInput from "react-otp-input";
 
 const RESEND_TIME = 90;
+
+interface CheckOtpFormProps {
+  onCheckOtp: (otp: string) => Promise<void>;
+  onResendOtp: () => Promise<void>;
+  onBack: () => void;
+  isChecking: boolean;
+  otpResponse: EmptyResponse | undefined;
+}
 
 function CheckOtpForm({
   onCheckOtp,
@@ -13,11 +22,11 @@ function CheckOtpForm({
   onBack,
   isChecking,
   otpResponse,
-}) {
-  const [otp, setOtp] = useState();
+}: CheckOtpFormProps) {
+  const [otp, setOtp] = useState("");
   const [time, setTime] = useState(RESEND_TIME);
 
-  const onSubmit = (e) => {
+  const onSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
     onCheckOtp(otp);
   };
@@ -36,14 +45,11 @@ function CheckOtpForm({
   }, [time]);
 
   return (
-    <form
-      onSubmit={(e) => onSubmit(e)}
-      className="formLayout mx-4 max-w-md gap-4"
-    >
+    <form onSubmit={onSubmit} className="formLayout mx-4 max-w-md gap-4">
       <h1 className="text-lg font-bold text-black">تایید شماره موبایل</h1>
 
       {otpResponse ? (
-        <p className="text-sm text-secondary-600">{otpResponse?.message}</p>
+        <p className="text-sm text-secondary-600">{otpResponse.message}</p>
       ) : (
         <p className="text-sm text-secondary-600">
           کد تایید ارسال شده را وارد کنید

@@ -8,38 +8,48 @@ import toast from "react-hot-toast";
 import useCheckOtp from "./_hooks/useCheckOtp";
 import { useRouter } from "next/navigation";
 
+type StepType = 1 | 2;
+
 function AuthPage() {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState<StepType>(1);
   const [phoneNumber, setPhoneNumber] = useState("");
 
-  const { isGetting, otpResponse, getOtp } = useGetOtp();
-  const { isChecking, checkOtp } = useCheckOtp();
+  const {
+    isPending: isGetting,
+    data: otpResponse,
+    mutateAsync: getOtp,
+  } = useGetOtp();
+  const { isPending: isChecking, mutateAsync: checkOtp } = useCheckOtp();
 
   const router = useRouter();
 
-  const onSendOtp = async ({ phoneNumber }) => {
+  const onSendOtp = async (phoneNumber: string) => {
     try {
       const { message } = await getOtp({ phoneNumber });
       toast.success(message);
       setPhoneNumber(phoneNumber);
       setStep(2);
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در ارسال کد تایید");
+      const message =
+        error instanceof Error ? error.message : "خطا در ارسال کد تایید";
+      toast.error(message);
     }
   };
 
-  const onCheckOtp = async (otp) => {
+  const onCheckOtp = async (otp: string) => {
     try {
       const { message, user } = await checkOtp({ phoneNumber, otp });
       toast.success(message);
-      
+
       if (!user.isActive) {
         return router.replace("/complete-profile");
       } else {
         return router.replace("/profile");
       }
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در تایید کد تایید");
+      const message =
+        error instanceof Error ? error.message : "خطا در تایید کد تایید";
+      toast.error(message);
     }
   };
 
@@ -48,7 +58,9 @@ function AuthPage() {
       const { message } = await getOtp({ phoneNumber });
       toast.success(message);
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در ارسال کد تایید");
+      const message =
+        error instanceof Error ? error.message : "خطا در ارسال کد تایید";
+      toast.error(message);
     }
   };
 
@@ -62,7 +74,7 @@ function AuthPage() {
           <CheckOtpForm
             onCheckOtp={onCheckOtp}
             onResendOtp={onResendOtp}
-            onBack={() => setStep((step) => step - 1)}
+            onBack={() => setStep(1)}
             isChecking={isChecking}
             otpResponse={otpResponse}
           />
