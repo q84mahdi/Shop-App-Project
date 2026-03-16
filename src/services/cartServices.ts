@@ -31,9 +31,9 @@ export const deleteProductFromCartApi = async (
 export const addCouponToCartApi = async (
   code: string,
 ): Promise<EmptyResponse> => {
-  const res = await http.post<ApiResponse<EmptyResponse>, string>(
+  const res = await http.post<ApiResponse<EmptyResponse>, { code: string }>(
     "/cart/coupon",
-    code,
+    { code },
   );
   return res.data.data;
 };

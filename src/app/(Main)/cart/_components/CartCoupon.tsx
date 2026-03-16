@@ -3,13 +3,20 @@ import useAddCouponToCart from "../_hooks/useAddCouponToCart";
 import useRemoveCouponFromCart from "../_hooks/useRemoveCouponFromCart";
 import toast from "react-hot-toast";
 import { IoTrashOutline } from "react-icons/io5";
+import { Cart } from "@/types/authTypes";
 
-function CartCoupon({ cart }) {
-  const { isAdding, addCouponToCart } = useAddCouponToCart();
-  const { isRemoving, removeCouponFromCart } = useRemoveCouponFromCart();
+interface CartCouponProps {
+  cart: Cart;
+}
 
-  const [hasCoupon, setHasCoupon] = useState(!!cart.coupon ?? false);
-  const [isValide, setIsValide] = useState(!!cart.coupon ?? false);
+function CartCoupon({ cart }: CartCouponProps) {
+  const { isPending: isAdding, mutateAsync: addCouponToCart } =
+    useAddCouponToCart();
+  const { isPending: isRemoving, mutateAsync: removeCouponFromCart } =
+    useRemoveCouponFromCart();
+
+  const [hasCoupon, setHasCoupon] = useState(!!cart.coupon || false);
+  const [isValide, setIsValide] = useState(!!cart.coupon || false);
   const [coupon, setCoupon] = useState(cart.coupon?.code ?? "");
 
   useEffect(() => {
@@ -22,11 +29,13 @@ function CartCoupon({ cart }) {
 
   const handleSubmitCoupon = async () => {
     try {
-      const { message } = await addCouponToCart({ couponCode: coupon });
+      const { message } = await addCouponToCart(coupon);
       setIsValide(true);
       toast.success(message);
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در ثبت کد تخفیف");
+      const message =
+        error instanceof Error ? error.message : "خطا در ثبت کد تخفیف";
+      toast.error(message);
     }
   };
   const handleDeleteCoupon = async () => {
@@ -35,7 +44,9 @@ function CartCoupon({ cart }) {
       setIsValide(false);
       toast.success(message);
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در حذف کد تخفیف");
+      const message =
+        error instanceof Error ? error.message : "خطا در حذف کد تخفیف";
+      toast.error(message);
     }
   };
 

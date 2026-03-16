@@ -15,21 +15,25 @@ import { useGetUserInfo } from "@/hooks/useGetUsers";
 import ImageCover from "@/components/ImageCover";
 
 function CartItems() {
-  const { isLoading, user, cart } = useGetUserInfo();
-  const { isDeleting, deleteProductFromCart } = useDeleteProductFromCart();
+  const { isPending: isDeleting, mutateAsync: deleteProductFromCart } =
+    useDeleteProductFromCart();
+  const { isLoading, data } = useGetUserInfo();
+  const { user, cart } = data || {};
 
-  const handleDeleteProduct = async (id) => {
+  const handleDeleteProduct = async (id: string) => {
     try {
-      const { message } = await deleteProductFromCart({ productId: id });
+      const { message } = await deleteProductFromCart(id);
       toast.success(message);
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در حذف از سبد خرید");
+      const message =
+        error instanceof Error ? error.message : "خطا در حذف از سبد خرید";
+      toast.error(message);
     }
   };
 
   if (isLoading) return <Loader />;
 
-  if (!user.isActive)
+  if (!user || !user.isActive)
     return (
       <div className="mt-8 text-lg font-medium text-secondary-900">
         برای مشاهده سبد خرید لطفا وارد{" "}
@@ -40,7 +44,7 @@ function CartItems() {
       </div>
     );
 
-  if (!cart.productDetail || cart.productDetail.length <= 0)
+  if (!cart || !cart.productDetail || cart.productDetail.length <= 0)
     return (
       <div>
         <div className="mb-1 text-lg font-medium text-secondary-900">

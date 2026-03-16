@@ -8,20 +8,24 @@ import CartCoupon from "./CartCoupon";
 import { useGetUserInfo } from "@/hooks/useGetUsers";
 
 function CartInvoice() {
-  const { isLoading, user, cart } = useGetUserInfo();
-  const { isCreating, createPayment } = useCreatePayment();
+  const { isPending: isCreating, mutateAsync: createPayment } =
+    useCreatePayment();
+  const { isLoading, data } = useGetUserInfo();
+  const { user, cart } = data || {};
 
   const handleCompleteOrder = async () => {
     try {
       const { message } = await createPayment();
       toast.success(message);
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در تکمیل سفارش");
+      const message =
+        error instanceof Error ? error.message : "خطا در تکمیل سفارش";
+      toast.error(message);
     }
   };
 
   if (isLoading) return <Loader />;
-  if (!user.isActive) return null;
+  if (!user || !user.isActive || !cart) return null;
 
   return (
     <div className="space-y-6 rounded-lg border border-secondary-300 p-4">

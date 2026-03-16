@@ -6,26 +6,34 @@ import { toPersianNumbers } from "@/utils/changeNumbers";
 import toast from "react-hot-toast";
 import { CiCircleMinus, CiCirclePlus } from "react-icons/ci";
 
-function CartActions({ id, quantity }) {
-  const { isAdding, addToCart } = useAddToCart();
-  const { isRemoving, removeFromCart } = useRemoveFromCart();
+interface CartActionsProps {
+  id: string;
+  quantity: number;
+}
 
-  const handleAddToCart = async (id) => {
+function CartActions({ id, quantity }: CartActionsProps) {
+  const { isPending: isAdding, mutateAsync: addToCart } = useAddToCart();
+  const { isPending: isRemoving, mutateAsync: removeFromCart } =
+    useRemoveFromCart();
+
+  const handleAddToCart = async (id: string) => {
     try {
-      const { message } = await addToCart({ productId: id });
+      const { message } = await addToCart(id);
       toast.success(message);
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message || "خطا در افزودن به سبد خرید",
-      );
+      const message =
+        error instanceof Error ? error.message : "خطا در افزودن به سبد خرید";
+      toast.error(message);
     }
   };
-  const handleRemoveFromCart = async (id) => {
+  const handleRemoveFromCart = async (id: string) => {
     try {
-      const { message } = await removeFromCart({ productId: id });
+      const { message } = await removeFromCart(id);
       toast.success(message);
     } catch (error) {
-      toast.error(error?.response?.data?.message || "خطا در حذف از سبد خرید");
+      const message =
+        error instanceof Error ? error.message : "خطا در حذف از سبد خرید";
+      toast.error(message);
     }
   };
 
