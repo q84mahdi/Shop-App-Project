@@ -5,7 +5,8 @@ import Loader from "@/ui/Loader";
 import UserLikedProduct from "../_components/UserLikedProduct";
 
 function LikesProductsPage() {
-  const { isLoading, user } = useGetUserInfo();
+  const { isLoading, data } = useGetUserInfo();
+  const { user } = data || {};
   const likedProducts = user?.likedProducts || [];
 
   return (

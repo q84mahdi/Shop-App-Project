@@ -8,12 +8,16 @@ import {
 } from "@/utils/changeNumbers";
 import Link from "next/link";
 
-function UserLikedProduct({ productId }) {
-  const { isLoading, product } = useGetProduct(productId);
+interface UserLikedProductProps {
+  productId: string;
+}
+
+function UserLikedProduct({ productId }: UserLikedProductProps) {
+  const { isLoading, data } = useGetProduct(productId);
+  const { product } = data || {};
 
   if (isLoading) return <Loader />;
-
-  if (!isLoading && !product) return null;
+  if (!product) return null;
 
   return (
     <div className="flex min-h-32 flex-col gap-1 rounded-lg border border-secondary-200 p-2 shadow-md">
