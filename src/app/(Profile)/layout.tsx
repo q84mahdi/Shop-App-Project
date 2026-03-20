@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import ProfileHeader from "./_components/ProfileHeader";
 import ProfileSidebar from "./_components/ProfileSidebar";
 
@@ -6,9 +7,9 @@ export const metadata = {
   description: "صفحه پروفایل کاربر اپلیکیشن فروشگاهی",
 };
 
-function ProfileLayout({ children }) {
+function ProfileLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-background grid h-screen grid-cols-12">
+    <div className="grid h-screen grid-cols-12 bg-background">
       {/* Sidebar */}
       <aside className="col-span-12 hidden overflow-y-auto px-3 py-4 lg:col-span-3 lg:block xl:col-span-2">
         <ProfileSidebar />

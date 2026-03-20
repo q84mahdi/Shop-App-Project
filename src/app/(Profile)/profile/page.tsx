@@ -7,7 +7,8 @@ import Loader from "@/ui/Loader";
 import { useGetUserInfo } from "@/hooks/useGetUsers";
 
 function ProfilePage() {
-  const { isLoading, user, payments } = useGetUserInfo();
+  const { isLoading, data } = useGetUserInfo();
+  const { user, payments } = data || {};
 
   return (
     <div>
@@ -28,7 +29,7 @@ function ProfilePage() {
           </span>
 
           <span className="text-sm font-bold text-primary-900 lg:text-base">
-            {!isLoading && toLocalDate(user.createdAt)}
+            {!isLoading && user && toLocalDate(user.createdAt)}
           </span>
         </div>
       </div>
@@ -59,11 +60,7 @@ function ProfilePage() {
         )}
 
         {!isLoading && payments && payments.length > 0 && (
-          <PaymentsTable
-            payments={payments
-              .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-              .slice(0, 5)}
-          />
+          <PaymentsTable payments={payments} />
         )}
       </div>
     </div>

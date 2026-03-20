@@ -14,7 +14,8 @@ import ToggleThemeButton from "@/components/ToggleThemeButton";
 function ProfileHeader() {
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
 
-  const { isLoading, user, cart } = useGetUserInfo();
+  const { isLoading, data } = useGetUserInfo();
+  const { user, cart } = data || {};
 
   return (
     <div

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { JSX, MouseEventHandler } from "react";
 
 interface SidebarNavsProps {
-  onClose: MouseEventHandler<HTMLAnchorElement>;
+  onClose?: MouseEventHandler<HTMLAnchorElement>;
   sidebarNavs: {
     id: number;
     title: string;

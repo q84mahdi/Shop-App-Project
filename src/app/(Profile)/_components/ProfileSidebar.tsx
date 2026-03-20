@@ -40,10 +40,14 @@ const sidebarNavs = [
   },
 ];
 
-function ProfileSidebar({ onClose }) {
+interface ProfileSidebarProps {
+  onClose?: () => void;
+}
+
+function ProfileSidebar({ onClose }: ProfileSidebarProps) {
   const [open, setOpen] = useState(false);
 
-  const { isPending, logout } = useLogout();
+  const { isPending, mutate: logout } = useLogout();
 
   const buttonHandler = () => {
     if (onClose) {
@@ -103,7 +107,7 @@ function ProfileSidebar({ onClose }) {
                 {isPending ? (
                   <SvgLoaderComponent />
                 ) : (
-                  <button onClick={logout} className="w-full">
+                  <button onClick={() => logout} className="w-full">
                     خروج
                   </button>
                 )}
