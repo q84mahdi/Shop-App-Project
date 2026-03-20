@@ -75,10 +75,11 @@ export const getUserInfoApi = async (
 };
 
 export const getUserPaymentsApi = async (
+  queries?: string,
   options?: AxiosRequestConfig,
 ): Promise<PaginatedResponse<Payment>> => {
   const res = await http.get<ApiResponse<PaginatedResponse<Payment>>>(
-    "/user/payments",
+    `/user/payments?${queries}`,
     options,
   );
   return res.data.data;
