@@ -7,26 +7,40 @@ import useUpdateProfile from "../_hooks/useUpdateProfile";
 import toast from "react-hot-toast";
 import SvgLoaderComponent from "@/ui/SvgLoaderComponent";
 import { UserInfoSchema } from "@/constants/validationSchemas";
+import { User } from "@/types/authTypes";
 
-function UserInfoForm({ user }) {
+interface UserInfoFormProps {
+  user: User;
+}
+
+interface UserInfoFormValues {
+  phoneNumber: string;
+  email: string;
+  name: string;
+  biography?: string;
+}
+
+function UserInfoForm({ user }: UserInfoFormProps) {
+  const defaultValues = {
+    phoneNumber: user.phoneNumber,
+    email: user.email,
+    name: user.name,
+    biography: user.biography,
+  };
+
   const {
     register,
     handleSubmit,
     formState: { errors, isDirty },
-  } = useForm({
-    defaultValues: {
-      phoneNumber: user.phoneNumber,
-      email: user.email,
-      name: user.name,
-      biography: user.biography,
-    },
+  } = useForm<UserInfoFormValues>({
+    defaultValues,
     resolver: yupResolver(UserInfoSchema),
     mode: "onTouched",
   });
 
-  const { isUpdating, updateProfile } = useUpdateProfile();
+  const { isPending: isUpdating, mutate: updateProfile } = useUpdateProfile();
 
-  const onSubmit = (values) => {
+  const onSubmit = (values: UserInfoFormValues) => {
     if (!isDirty) return toast.error("لطفا حداقل یک فیلد را تغییر دهید.");
 
     updateProfile(values);

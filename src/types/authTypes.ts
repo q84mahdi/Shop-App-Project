@@ -80,7 +80,7 @@ export interface UserPayment extends Omit<Payment, "user"> {
 export interface UpdateProfileRequest {
   name: string;
   email: string;
-  biography: string;
+  biography?: string;
   phoneNumber: string;
 }
 

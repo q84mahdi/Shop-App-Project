@@ -5,7 +5,8 @@ import Loader from "@/ui/Loader";
 import { useGetUserInfo } from "@/hooks/useGetUsers";
 
 function UserInfoPage() {
-  const { isLoading, user } = useGetUserInfo();
+  const { isLoading, data } = useGetUserInfo();
+  const { user } = data || {};
 
   return (
     <div className="flex flex-col items-start gap-6">

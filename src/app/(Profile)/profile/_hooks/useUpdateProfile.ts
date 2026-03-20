@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function useUpdateProfile() {
   const queryClient = useQueryClient();
 
-  const { isPending: isUpdating, mutate: updateProfile } = useMutation({
+  return useMutation({
     mutationFn: updateProfileApi,
 
     onSuccess: ({ message }) => {
@@ -14,11 +14,9 @@ export default function useUpdateProfile() {
     },
 
     onError: (error) => {
-      toast.error(
-        error?.response?.data?.message || "خطا در تغییر اطلاعات کاربری",
-      );
+      const message =
+        error instanceof Error ? error.message : "خطا در تغییر اطلاعات کاربری";
+      toast.error(message);
     },
   });
-
-  return { isUpdating, updateProfile };
 }
