@@ -9,7 +9,8 @@ import Pagination from "@/ui/Pagination";
 function UsersPageClient() {
   const searchParams = useSearchParams();
   const queries = searchParams.toString();
-  const { isLoading, users, pagination } = useGetUsers(queries);
+  const { isLoading, data } = useGetUsers(queries);
+  const { data: users, pagination } = data || {};
 
   return (
     <div>
@@ -25,7 +26,7 @@ function UsersPageClient() {
 
       {!isLoading && users && users.length > 0 && (
         <div className="mt-6 flex items-center justify-center">
-          <Pagination pagination={pagination} />
+          <Pagination totalPages={pagination?.totalPages ?? 1} />
         </div>
       )}
     </div>

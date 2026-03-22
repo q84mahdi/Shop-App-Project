@@ -1,10 +1,17 @@
+import { User } from "@/types/authTypes";
 import { toPersianNumbers } from "@/utils/changeNumbers";
 import toLocalDate from "@/utils/toLocalDate";
 import Link from "next/link";
 import { BsShieldFillCheck, BsShieldFillX } from "react-icons/bs";
 import { MdRemoveRedEye } from "react-icons/md";
+import MultipleBadge from "./MultipleBadge";
 
-function UserRow({ user, index }) {
+interface UserRowProps {
+  user: Omit<User, "cart">;
+  index: number;
+}
+
+function UserRow({ user, index }: UserRowProps) {
   return (
     <tr>
       <td className="table__td">{toPersianNumbers(index + 1)}</td>
@@ -31,12 +38,11 @@ function UserRow({ user, index }) {
         <div className="flex w-full flex-wrap items-center justify-center gap-2">
           {user.Products.slice(0, 4).map((product, secIndex) => {
             return (
-              <span
+              <MultipleBadge
                 key={secIndex}
-                className="badge badge--secondary rounded-lg"
-              >
-                {product.title}
-              </span>
+                productId={product}
+                variant="secondary"
+              />
             );
           })}
         </div>

@@ -1,7 +1,12 @@
 import { usersTHeads } from "@/constants/tableHeads";
 import UserRow from "./UserRow";
+import { User } from "@/types/authTypes";
 
-function UsersTable({users}) {
+interface UsersTableProps {
+  users: Omit<User, "cart">[];
+}
+
+function UsersTable({ users }: UsersTableProps) {
   return (
     <div className="table__layout">
       <table>

@@ -14,7 +14,8 @@ import { useGetUser } from "@/hooks/useGetUsers";
 function SingleUserPage() {
   const params = useParams();
   const { userId } = params;
-  const { isLoading, user } = useGetUser(userId);
+  const { isLoading, data } = useGetUser(userId?.toString() ?? "");
+  const { user } = data || {};
 
   return (
     <div>
@@ -111,7 +112,11 @@ function SingleUserPage() {
               <div className="flex max-w-[100%] flex-wrap items-center gap-x-2 gap-y-4 xl:max-w-[70%]">
                 {user.likedProducts && user.likedProducts.length > 0 ? (
                   user.likedProducts.map((item) => (
-                    <MultipleBadge key={item} productId={item} />
+                    <MultipleBadge
+                      key={item}
+                      productId={item}
+                      variant="primary"
+                    />
                   ))
                 ) : (
                   <span className="whitespace-nowrap text-base font-bold text-black">
@@ -129,7 +134,11 @@ function SingleUserPage() {
               <div className="flex max-w-[100%] flex-wrap items-center gap-x-2 gap-y-4 xl:max-w-[70%]">
                 {user.Products && user.Products.length > 0 ? (
                   user.Products.map((item, index) => (
-                    <MultipleBadge key={index} productId={item} />
+                    <MultipleBadge
+                      key={index}
+                      productId={item}
+                      variant="primary"
+                    />
                   ))
                 ) : (
                   <span className="whitespace-nowrap text-base font-bold text-black">
