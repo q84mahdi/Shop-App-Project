@@ -12,10 +12,10 @@ import { useGetCoupons } from "@/hooks/useGetCoupons";
 import { useGetCategories } from "@/hooks/useGetCategories";
 
 function AdminPage() {
-  const { isLoading, user } = useGetUserInfo();
-  const { isLoading: gettingProducts, products } = useGetProducts();
-  const { isLoading: gettingCategories, categories } = useGetCategories();
-  const { isLoading: gettingCoupons, coupons } = useGetCoupons();
+  const { isLoading: gettingUserInfo, data: user } = useGetUserInfo();
+  const { isLoading: gettingProducts, data: products } = useGetProducts();
+  const { isLoading: gettingCategories, data: categories } = useGetCategories();
+  const { isLoading: gettingCoupons, data: coupons } = useGetCoupons();
 
   return (
     <div>
@@ -36,7 +36,7 @@ function AdminPage() {
           </span>
 
           <span className="text-sm font-bold text-primary-900 lg:text-base">
-            {!isLoading && toLocalDate(user.createdAt)}
+            {!gettingUserInfo && user?.user && toLocalDate(user.user.createdAt)}
           </span>
         </div>
       </div>
@@ -49,7 +49,7 @@ function AdminPage() {
               لیست آخرین محصولات
             </h2>
 
-            {!gettingProducts && products && products.length > 0 && (
+            {!gettingProducts && products && products.data.length > 0 && (
               <Link
                 className="text-sm font-bold text-primary-900 lg:text-base"
                 href="/admin/products"
@@ -62,16 +62,20 @@ function AdminPage() {
 
           {gettingProducts && <Loader />}
 
-          {!gettingProducts && (!products || products.length <= 0) && (
+          {!gettingProducts && (!products || products.data.length <= 0) && (
             <div className="mt-4 flex items-center justify-center text-black">
               محصولی یافت نشد
             </div>
           )}
 
-          {!gettingProducts && products && products.length > 0 && (
+          {!gettingProducts && products && products.data.length > 0 && (
             <ProductsTable
-              products={products
-                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+              products={products.data
+                .sort(
+                  (a, b) =>
+                    new Date(b.createdAt).getTime() -
+                    new Date(a.createdAt).getTime(),
+                )
                 .slice(0, 3)}
             />
           )}
@@ -84,7 +88,7 @@ function AdminPage() {
               لیست آخرین دسته‌بندی ها
             </h2>
 
-            {!gettingCategories && categories && categories.length > 0 && (
+            {!gettingCategories && categories && categories.data.length > 0 && (
               <Link
                 className="text-sm font-bold text-primary-900 lg:text-base"
                 href="/admin/categories"
@@ -97,16 +101,21 @@ function AdminPage() {
 
           {gettingCategories && <Loader />}
 
-          {!gettingCategories && (!categories || categories.length <= 0) && (
-            <div className="mt-4 flex items-center justify-center text-black">
-              دسته‌بندی ای یافت نشد
-            </div>
-          )}
+          {!gettingCategories &&
+            (!categories || categories.data.length <= 0) && (
+              <div className="mt-4 flex items-center justify-center text-black">
+                دسته‌بندی ای یافت نشد
+              </div>
+            )}
 
-          {!gettingCategories && categories && categories.length > 0 && (
+          {!gettingCategories && categories && categories.data.length > 0 && (
             <CategoriesTable
-              categories={categories
-                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+              categories={categories.data
+                .sort(
+                  (a, b) =>
+                    new Date(b.createdAt).getTime() -
+                    new Date(a.createdAt).getTime(),
+                )
                 .slice(0, 3)}
             />
           )}
@@ -119,7 +128,7 @@ function AdminPage() {
               لیست آخرین کد های تخفیف
             </h2>
 
-            {!gettingCoupons && coupons && coupons.length > 0 && (
+            {!gettingCoupons && coupons && coupons.data.length > 0 && (
               <Link
                 className="text-sm font-bold text-primary-900 lg:text-base"
                 href="/admin/coupons"
@@ -132,16 +141,20 @@ function AdminPage() {
 
           {gettingCoupons && <Loader />}
 
-          {!gettingCoupons && (!coupons || coupons.length <= 0) && (
+          {!gettingCoupons && (!coupons || coupons.data.length <= 0) && (
             <div className="mt-4 flex items-center justify-center text-black">
               کد تخفیف ای یافت نشد
             </div>
           )}
 
-          {!gettingCoupons && coupons && coupons.length > 0 && (
+          {!gettingCoupons && coupons && coupons.data.length > 0 && (
             <CouponsTable
-              coupons={coupons
-                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+              coupons={coupons.data
+                .sort(
+                  (a, b) =>
+                    new Date(b.createdAt).getTime() -
+                    new Date(a.createdAt).getTime(),
+                )
                 .slice(0, 3)}
             />
           )}

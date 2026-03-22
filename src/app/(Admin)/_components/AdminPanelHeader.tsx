@@ -13,7 +13,8 @@ import ToggleThemeButton from "@/components/ToggleThemeButton";
 function AdminPanelHeader() {
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
 
-  const { isLoading, user } = useGetUserInfo();
+  const { isLoading, data } = useGetUserInfo();
+  const { user } = data || {};
 
   return (
     <div

@@ -54,10 +54,14 @@ const sidebarNavs = [
   },
 ];
 
-function AdminPanelSidebar({ onClose }) {
+interface AdminPanelSidebarProps {
+  onClose?: () => void;
+}
+
+function AdminPanelSidebar({ onClose }: AdminPanelSidebarProps) {
   const [open, setOpen] = useState(false);
 
-  const { isPending, logout } = useLogout();
+  const { isPending, mutate: logout } = useLogout();
 
   const buttonHandler = () => {
     if (onClose) {
@@ -117,7 +121,7 @@ function AdminPanelSidebar({ onClose }) {
                 {isPending ? (
                   <SvgLoaderComponent />
                 ) : (
-                  <button onClick={logout} className="w-full">
+                  <button onClick={() => logout} className="w-full">
                     خروج
                   </button>
                 )}
