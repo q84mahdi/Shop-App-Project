@@ -1,7 +1,12 @@
 import { productsTHeads } from "@/constants/tableHeads";
 import ProductRow from "./ProductRow";
+import { Product } from "@/types/productTypes";
 
-function ProductsTable({ products }) {
+interface ProductsTableProps {
+  products: Product[];
+}
+
+function ProductsTable({ products }: ProductsTableProps) {
   return (
     <div className="table__layout">
       <table>

@@ -52,7 +52,10 @@ export const ProductSchema = yup
     brand: yup.string().required("برند الزامی است.").trim(),
 
     category: yup
-      .object()
+      .object({
+        label: yup.string().required(),
+        value: yup.string().required(),
+      })
       .typeError("دسته‌بندی الزامی است.")
       .required("دسته‌بندی الزامی است."),
 
@@ -96,7 +99,7 @@ export const ProductSchema = yup
 
     tags: yup
       .array()
-      .of(yup.string().trim())
+      .of(yup.string().trim().required())
       .required("تگ‌ها الزامی است.")
       .min(2, "حداقل دو تگ باید وارد شود.")
       .max(20, "تگ‌ها نمی‌توانند بیشتر از 20 ایتم باشند."),

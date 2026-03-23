@@ -19,16 +19,47 @@ import { imageUrlToFile } from "@/utils/fileFormatter";
 import Image from "next/image";
 import { IoTrashOutline } from "react-icons/io5";
 import FileInput from "@/ui/FileInput";
+import { Product } from "@/types/productTypes";
+import { string } from "yup";
 
-function ProductForm({ initialData = {}, isUpdating = false }) {
+interface ProductFormValues {
+  title: string;
+  brand: string;
+  category: {
+    value: string;
+    label: string;
+  };
+  price: string;
+  discount: string;
+  offPrice: string;
+  slug: string;
+  countInStock: string;
+  imageLink: File;
+  tags: string[];
+  description: string;
+}
+
+type ProductFormProps =
+  | {
+      initialData?: undefined;
+      isUpdating?: false;
+    }
+  | {
+      initialData: Product;
+      isUpdating: true;
+    };
+
+function ProductForm({ initialData, isUpdating }: ProductFormProps) {
+  const router = useRouter();
   const [imageLinkUrl, setImageLinkUrl] = useState(
-    initialData.imageLinkUrl || null,
+    initialData?.imageLinkUrl || null,
   );
 
-  const router = useRouter();
-  const { isAdding, addProduct } = useAddProduct();
-  const { isEditing, editProduct } = useEditProduct(initialData._id);
-  const { isLoading, categories } = useGetCategories();
+  const { isPending: isLoading, data: categories } = useGetCategories();
+  const { isPending: isAdding, mutate: addProduct } = useAddProduct();
+  const { isPending: isEditing, mutate: editProduct } = useEditProduct(
+    initialData?._id ?? "",
+  );
 
   const initialValues = isUpdating
     ? {
@@ -38,59 +69,59 @@ function ProductForm({ initialData = {}, isUpdating = false }) {
           value: initialData.category._id,
           label: initialData.category.title,
         },
-        price: initialData.price,
-        discount: initialData.discount,
-        offPrice: initialData.offPrice,
+        price: initialData.price.toString(),
+        discount: initialData.discount.toString(),
+        offPrice: initialData.offPrice.toString(),
         slug: initialData.slug,
-        countInStock: initialData.countInStock,
-        imageLink: initialData.imageLink,
+        countInStock: initialData.countInStock.toString(),
         tags: initialData.tags,
         description: initialData.description,
       }
-    : {};
+    : undefined;
 
   const {
     register,
     handleSubmit,
     reset,
+    resetField,
     control,
     setValue,
     formState: { errors, isDirty },
-  } = useForm({
+  } = useForm<ProductFormValues>({
     defaultValues: initialValues,
     resolver: yupResolver(ProductSchema),
     mode: "onTouched",
   });
 
   useEffect(() => {
-    if (initialData.imageLinkUrl) {
-      async function changeImage() {
+    async function changeImage() {
+      if (isUpdating) {
         const file = await imageUrlToFile(initialData.imageLinkUrl);
         setValue("imageLink", file);
       }
-
-      changeImage();
     }
-  }, [initialData]);
+    changeImage();
+  }, [initialData, isUpdating, setValue]);
 
-  const onSubmit = (values) => {
+  const onSubmit = (values: ProductFormValues) => {
     const formData = new FormData();
 
-    for (const key in values) {
-      if (key === "category") {
-        formData.append("category", values.category.value);
-      } else if (key === "tags") {
-        const tagsArray = Array.isArray(values.tags)
-          ? values.tags
-          : [values.tags];
+    formData.append("title", values.title);
+    formData.append("brand", values.brand);
+    formData.append("category", values.category.value);
+    formData.append("price", values.price);
+    formData.append("discount", values.discount);
+    formData.append("offPrice", values.offPrice);
+    formData.append("slug", values.slug);
+    formData.append("countInStock", values.countInStock);
+    formData.append("imageLink", values.imageLink);
+    formData.append("description", values.description);
 
-        tagsArray.forEach((tag) => {
-          formData.append("tags", tag);
-        });
-      } else {
-        formData.append(key, values[key]);
-      }
-    }
+    const tagsArray = Array.isArray(values.tags) ? values.tags : [values.tags];
+
+    tagsArray.forEach((tag) => {
+      formData.append("tags", tag);
+    });
 
     if (isUpdating) {
       if (!isDirty) return toast.error("لطفا حداقل یک فیلد را تغییر دهید.");
@@ -146,8 +177,8 @@ function ProductForm({ initialData = {}, isUpdating = false }) {
         name="category"
         placeholder="یکی از دسته‌بندی ها را انتخاب کنید."
         options={
-          !isLoading
-            ? categories.map((category) => {
+          !isLoading && categories?.data
+            ? categories.data.map((category) => {
                 return { value: category._id, label: category.title };
               })
             : []
@@ -200,13 +231,7 @@ function ProductForm({ initialData = {}, isUpdating = false }) {
         isRequired
       />
 
-      <RHFTagInput
-        label="تگ‌ها"
-        control={control}
-        errors={errors}
-        name="tags"
-        isRequired
-      />
+      <RHFTagInput label="تگ‌ها" control={control} name="tags" isRequired />
 
       <RHFTextarea
         label="توضیحات"
@@ -231,14 +256,12 @@ function ProductForm({ initialData = {}, isUpdating = false }) {
           render={({ field: { value, onChange, ...rest } }) => (
             <FileInput
               label="انتخاب عکس محصول"
-              name="imageLink"
-              value={value?.imageLink || ""}
               errors={errors}
               onChange={(event) => {
-                const file = event.target.files[0];
+                const file = event.target.files ? event.target.files[0] : null;
                 onChange(file);
-                setImageLinkUrl(URL.createObjectURL(file));
-                event.target.value = null;
+                setImageLinkUrl(file ? URL.createObjectURL(file) : null);
+                event.target.value = "";
               }}
               {...rest}
             />
@@ -259,7 +282,7 @@ function ProductForm({ initialData = {}, isUpdating = false }) {
               className="absolute bottom-2 left-2"
               onClick={() => {
                 setImageLinkUrl(null);
-                setValue("coverImage", null);
+                resetField("imageLink");
               }}
             >
               <IoTrashOutline />

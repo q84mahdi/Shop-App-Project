@@ -4,11 +4,16 @@ import {
 } from "@/utils/changeNumbers";
 import Link from "next/link";
 import { CiEdit } from "react-icons/ci";
-import { IoTrashOutline } from "react-icons/io5";
 import { MdRemoveRedEye } from "react-icons/md";
 import DeleteProductModal from "./DeleteProductModal";
+import { Product } from "@/types/productTypes";
 
-function ProductRow({ product, index }) {
+interface ProductRowProps {
+  product: Product;
+  index: number;
+}
+
+function ProductRow({ product, index }: ProductRowProps) {
   return (
     <tr>
       <td className="table__td">{toPersianNumbers(index + 1)}</td>

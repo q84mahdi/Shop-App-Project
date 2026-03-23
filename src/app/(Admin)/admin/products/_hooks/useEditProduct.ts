@@ -2,10 +2,10 @@ import { editProductApi } from "@/services/productsServices";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
-export default function useEditProduct(id) {
+export default function useEditProduct(id: string) {
   const queryClient = useQueryClient();
 
-  const { isPending: isEditing, mutate: editProduct } = useMutation({
+  return useMutation({
     mutationFn: editProductApi,
 
     onSuccess: ({ message }) => {
@@ -14,9 +14,9 @@ export default function useEditProduct(id) {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در آپدیت کردن محصول");
+      const message =
+        error instanceof Error ? error.message : "خطا در آپدیت کردن محصول";
+      toast.error(message);
     },
   });
-
-  return { isEditing, editProduct };
 }

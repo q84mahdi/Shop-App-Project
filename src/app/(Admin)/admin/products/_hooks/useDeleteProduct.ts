@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function useDeleteProduct() {
   const queryClient = useQueryClient();
 
-  const { isPending: isDeleting, mutate: deleteProduct } = useMutation({
+  return useMutation({
     mutationFn: deleteProductApi,
 
     onSuccess: ({ message }) => {
@@ -14,9 +14,9 @@ export default function useDeleteProduct() {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در حذف محصول");
+      const message =
+        error instanceof Error ? error.message : "خطا در حذف محصول";
+      toast.error(message);
     },
   });
-
-  return { isDeleting, deleteProduct };
 }

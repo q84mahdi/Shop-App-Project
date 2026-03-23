@@ -10,7 +10,8 @@ import { useGetProduct } from "@/hooks/useGetProducts";
 function EditProductPage() {
   const params = useParams();
   const { productId } = params;
-  const { isLoading, product } = useGetProduct(productId);
+  const { isLoading, data } = useGetProduct(productId as string);
+  const { product } = data || {};
 
   return (
     <div>

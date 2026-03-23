@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function useAddProduct() {
   const queryClient = useQueryClient();
 
-  const { isPending: isAdding, mutate: addProduct } = useMutation({
+  return useMutation({
     mutationFn: addProductApi,
 
     onSuccess: ({ message }) => {
@@ -14,11 +14,9 @@ export default function useAddProduct() {
     },
 
     onError: (error) => {
-      toast.error(
-        error?.response?.data?.message || "خطا در ثبت محصول جدید",
-      );
+      const message =
+        error instanceof Error ? error.message : "خطا در ثبت محصول جدید";
+      toast.error(message);
     },
   });
-
-  return { isAdding, addProduct };
 }

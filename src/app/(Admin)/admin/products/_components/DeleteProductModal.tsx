@@ -4,9 +4,14 @@ import { useState } from "react";
 import { IoTrashOutline } from "react-icons/io5";
 import useDeleteProduct from "../_hooks/useDeleteProduct";
 
-function DeleteProductModal({ id, title }) {
+interface DeleteProductModalProps {
+  id: string;
+  title: string;
+}
+
+function DeleteProductModal({ id, title }: DeleteProductModalProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const { isDeleting, deleteProduct } = useDeleteProduct();
+  const { isPending: isDeleting, mutate: deleteProduct } = useDeleteProduct();
 
   const handleOpen = () => setIsOpen(true);
   const handleClose = () => setIsOpen(false);
@@ -24,7 +29,7 @@ function DeleteProductModal({ id, title }) {
       <Modal title="حذف محصول" open={isOpen} onClose={handleClose}>
         <div>
           <p className="mb-6 mt-4 text-center text-lg font-medium text-secondary-900">
-            آیا از حذف محصول "{title}" اطمینان دارید؟
+            آیا از حذف محصول &quot;{title}&quot; اطمینان دارید؟
           </p>
 
           <div className="flex w-full items-center justify-between gap-4">
