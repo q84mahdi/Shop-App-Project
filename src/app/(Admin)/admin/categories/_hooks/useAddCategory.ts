@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function useAddCategory() {
   const queryClient = useQueryClient();
 
-  const { isPending: isAdding, mutate: addCategory } = useMutation({
+  return useMutation({
     mutationFn: addCategoryApi,
 
     onSuccess: ({ message }) => {
@@ -14,11 +14,9 @@ export default function useAddCategory() {
     },
 
     onError: (error) => {
-      toast.error(
-        error?.response?.data?.message || "خطا در ثبت دسته‌بندی جدید",
-      );
+      const message =
+        error instanceof Error ? error.message : "خطا در ثبت دسته‌بندی جدید";
+      toast.error(message);
     },
   });
-
-  return { isAdding, addCategory };
 }

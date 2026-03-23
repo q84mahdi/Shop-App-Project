@@ -10,7 +10,8 @@ import { useGetCategory } from "@/hooks/useGetCategories";
 function EditProductPage() {
   const params = useParams();
   const { categoryId } = params;
-  const { isLoading, category } = useGetCategory(categoryId);
+  const { isLoading, data } = useGetCategory(categoryId as string);
+  const { category } = data || {};
 
   return (
     <div>

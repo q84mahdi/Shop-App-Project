@@ -1,7 +1,12 @@
 import { categoriesTHeads } from "@/constants/tableHeads";
 import CategoryRow from "./CategoryRow";
+import { Category } from "@/types/categoryTypes";
 
-function CategoriesTable({ categories }) {
+interface CategoriesTableProps {
+  categories: Category[];
+}
+
+function CategoriesTable({ categories }: CategoriesTableProps) {
   return (
     <div className="table__layout">
       <table>
@@ -10,9 +15,6 @@ function CategoriesTable({ categories }) {
             {categoriesTHeads.map((item) => (
               <th key={item.id} className="table__th whitespace-nowrap">
                 <span>{item.label}</span>
-                {item.unit && (
-                  <span className="mr-1 text-xs font-bold">({item.unit})</span>
-                )}
               </th>
             ))}
           </tr>

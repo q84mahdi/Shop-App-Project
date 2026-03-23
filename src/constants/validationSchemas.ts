@@ -132,7 +132,10 @@ export const CategorySchema = yup
       ),
 
     type: yup
-      .object()
+      .object({
+        label: yup.string().required(),
+        value: yup.string().required(),
+      })
       .typeError("نوع دسته‌بندی الزامی است.")
       .required("نوع دسته‌بندی الزامی است."),
 

@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function useDeleteCategory() {
   const queryClient = useQueryClient();
 
-  const { isPending: isDeleting, mutate: deleteCategory } = useMutation({
+  return useMutation({
     mutationFn: deleteCategoryApi,
 
     onSuccess: ({ message }) => {
@@ -14,9 +14,9 @@ export default function useDeleteCategory() {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در حذف دسته‌بندی");
+      const message =
+        error instanceof Error ? error.message : "خطا در حذف دسته‌بندی";
+      toast.error(message);
     },
   });
-
-  return { isDeleting, deleteCategory };
 }

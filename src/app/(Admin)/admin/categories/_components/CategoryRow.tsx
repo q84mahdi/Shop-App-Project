@@ -4,8 +4,14 @@ import Link from "next/link";
 import { CiEdit } from "react-icons/ci";
 import { MdRemoveRedEye } from "react-icons/md";
 import DeleteCategoryModal from "./DeleteCategoryModal";
+import { Category } from "@/types/categoryTypes";
 
-function CategoryRow({ category, index }) {
+interface CategoryRowProps {
+  category: Category;
+  index: number;
+}
+
+function CategoryRow({ category, index }: CategoryRowProps) {
   return (
     <tr>
       <td className="table__td">{toPersianNumbers(index + 1)}</td>

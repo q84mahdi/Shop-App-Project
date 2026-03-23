@@ -2,23 +2,21 @@ import { editCategoryApi } from "@/services/categoriesServices";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
-export default function useEditCategory(id) {
+export default function useEditCategory() {
   const queryClient = useQueryClient();
 
-  const { isPending: isEditing, mutate: editCategory } = useMutation({
+  return useMutation({
     mutationFn: editCategoryApi,
 
-    onSuccess: ({ message }) => {
+    onSuccess: ({ message }, { id }) => {
       queryClient.invalidateQueries({ queryKey: ["single-category", id] });
       toast.success(message);
     },
 
     onError: (error) => {
-      toast.error(
-        error?.response?.data?.message || "خطا در آپدیت کردن دسته‌بندی",
-      );
+      const message =
+        error instanceof Error ? error.message : "خطا در آپدیت کردن دسته‌بندی";
+      toast.error(message);
     },
   });
-
-  return { isEditing, editCategory };
 }

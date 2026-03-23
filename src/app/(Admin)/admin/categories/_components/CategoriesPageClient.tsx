@@ -9,7 +9,8 @@ import Pagination from "@/ui/Pagination";
 function CategoriesPageClient() {
   const searchParams = useSearchParams();
   const queries = searchParams.toString();
-  const { isLoading, categories, pagination } = useGetCategories(queries);
+  const { isLoading, data } = useGetCategories(queries);
+  const { data: categories, pagination } = data || {};
 
   return (
     <div>
@@ -27,7 +28,7 @@ function CategoriesPageClient() {
 
       {!isLoading && categories && categories.length > 0 && (
         <div className="mt-6 flex items-center justify-center">
-          <Pagination pagination={pagination} />
+          <Pagination totalPages={pagination?.totalPages ?? 1} />
         </div>
       )}
     </div>

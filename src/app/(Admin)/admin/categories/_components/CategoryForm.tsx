@@ -11,11 +11,32 @@ import { useRouter } from "next/navigation";
 import useAddCategory from "../_hooks/useAddCategory";
 import useEditCategory from "../_hooks/useEditCategory";
 import { CategorySchema } from "@/constants/validationSchemas";
+import { Category } from "@/types/categoryTypes";
 
-function CategoryForm({ initialData = {}, isUpdating = false }) {
+interface CategoryFormValues {
+  title: string;
+  englishTitle: string;
+  type: {
+    value: string;
+    label: string;
+  };
+  description: string;
+}
+
+type CategoryFormProps =
+  | {
+      initialData?: undefined;
+      isUpdating?: false;
+    }
+  | {
+      initialData: Category;
+      isUpdating: true;
+    };
+
+function CategoryForm({ initialData, isUpdating }: CategoryFormProps) {
   const router = useRouter();
-  const { isAdding, addCategory } = useAddCategory();
-  const { isEditing, editCategory } = useEditCategory(initialData?._id);
+  const { isPending: isAdding, mutate: addCategory } = useAddCategory();
+  const { isPending: isEditing, mutate: editCategory } = useEditCategory();
 
   const initialValues = isUpdating
     ? {
@@ -23,11 +44,11 @@ function CategoryForm({ initialData = {}, isUpdating = false }) {
         englishTitle: initialData?.englishTitle,
         type: {
           value: initialData.type,
-          label: initialData.type === "product" && "محصول",
+          label: "محصول",
         },
         description: initialData?.description,
       }
-    : {};
+    : undefined;
 
   const {
     register,
@@ -35,13 +56,13 @@ function CategoryForm({ initialData = {}, isUpdating = false }) {
     reset,
     control,
     formState: { errors, isDirty },
-  } = useForm({
+  } = useForm<CategoryFormValues>({
     defaultValues: initialValues,
     resolver: yupResolver(CategorySchema),
     mode: "onTouched",
   });
 
-  const onSubmit = (values) => {
+  const onSubmit = (values: CategoryFormValues) => {
     if (isUpdating) {
       if (!isDirty) return toast.error("لطفا حداقل یک فیلد را تغییر دهید.");
 

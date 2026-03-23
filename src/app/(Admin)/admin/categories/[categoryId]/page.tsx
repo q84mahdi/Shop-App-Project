@@ -10,7 +10,8 @@ import { FaChevronRight } from "react-icons/fa6";
 function SingleCategoryPage() {
   const params = useParams();
   const { categoryId } = params;
-  const { isLoading, category } = useGetCategory(categoryId);
+  const { isLoading, data } = useGetCategory(categoryId as string);
+  const { category } = data || {};
 
   return (
     <div>

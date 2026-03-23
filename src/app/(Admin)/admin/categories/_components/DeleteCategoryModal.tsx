@@ -4,9 +4,14 @@ import { useState } from "react";
 import { IoTrashOutline } from "react-icons/io5";
 import useDeleteCategory from "../_hooks/useDeleteCategory";
 
-function DeleteCategoryModal({ id, title }) {
+interface DeleteCategoryModalProps {
+  id: string;
+  title: string;
+}
+
+function DeleteCategoryModal({ id, title }: DeleteCategoryModalProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const { isDeleting, deleteCategory } = useDeleteCategory();
+  const { isPending: isDeleting, mutate: deleteCategory } = useDeleteCategory();
 
   const handleOpen = () => setIsOpen(true);
   const handleClose = () => setIsOpen(false);
@@ -24,7 +29,7 @@ function DeleteCategoryModal({ id, title }) {
       <Modal title="حذف دسته‌بندی" open={isOpen} onClose={handleClose}>
         <div>
           <p className="mb-6 mt-4 text-center text-lg font-medium text-secondary-900">
-            آیا از حذف دسته‌بندی "{title}" اطمینان دارید؟
+            آیا از حذف دسته‌بندی &quot;{title}&quot; اطمینان دارید؟
           </p>
 
           <div className="flex w-full items-center justify-between gap-4">
