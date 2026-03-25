@@ -1,7 +1,12 @@
 import { paymentsTHeads } from "@/constants/tableHeads";
 import PaymentRow from "./PaymentRow";
+import { Payment } from "@/types/PaymentTypes";
 
-function PaymentsTable({ payments }) {
+interface PaymentsTableProps {
+  payments: Payment[];
+}
+
+function PaymentsTable({ payments }: PaymentsTableProps) {
   return (
     <div className="table__layout">
       <table>

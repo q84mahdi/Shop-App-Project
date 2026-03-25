@@ -1,3 +1,4 @@
+import { Payment } from "@/types/PaymentTypes";
 import {
   toPersianNumbers,
   toPersianNumbersWithComma,
@@ -6,7 +7,12 @@ import toLocalDate from "@/utils/toLocalDate";
 import Link from "next/link";
 import { MdRemoveRedEye } from "react-icons/md";
 
-function PaymentRow({ payment, index }) {
+interface PaymentRowProps {
+  payment: Payment;
+  index: number;
+}
+
+function PaymentRow({ payment, index }: PaymentRowProps) {
   return (
     <tr>
       <td className="table__td">{toPersianNumbers(index + 1)}</td>

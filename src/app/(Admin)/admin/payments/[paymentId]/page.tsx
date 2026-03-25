@@ -15,7 +15,8 @@ import { useGetPayment } from "@/hooks/useGetPayments";
 function SinglePaymentPage() {
   const params = useParams();
   const { paymentId } = params;
-  const { isLoading, payment } = useGetPayment(paymentId);
+  const { isLoading, data } = useGetPayment(paymentId as string);
+  const { payment } = data || {};
 
   return (
     <div>
