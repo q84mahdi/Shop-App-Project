@@ -4,9 +4,14 @@ import { useState } from "react";
 import { IoTrashOutline } from "react-icons/io5";
 import useDeleteCoupon from "../_hooks/useDeleteCoupon";
 
-function DeleteCouponModal({ id, title }) {
+interface DeleteCouponModalProps {
+  id: string;
+  title: string;
+}
+
+function DeleteCouponModal({ id, title }: DeleteCouponModalProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const { isDeleting, deleteCoupon } = useDeleteCoupon();
+  const { isPending: isDeleting, mutate: deleteCoupon } = useDeleteCoupon();
 
   const handleOpen = () => setIsOpen(true);
   const handleClose = () => setIsOpen(false);
@@ -24,7 +29,7 @@ function DeleteCouponModal({ id, title }) {
       <Modal title="حذف کد تخفیف" open={isOpen} onClose={handleClose}>
         <div>
           <p className="mb-6 mt-4 text-center text-lg font-medium text-secondary-900">
-            آیا از حذف کد تخفیف "{title}" اطمینان دارید؟
+            آیا از حذف کد تخفیف &quot;{title}&quot; اطمینان دارید؟
           </p>
 
           <div className="flex w-full items-center justify-between gap-4">

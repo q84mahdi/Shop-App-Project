@@ -1,7 +1,12 @@
 import { couponsTHeads } from "@/constants/tableHeads";
 import CouponRow from "./CouponRow";
+import { Coupon } from "@/types/couponTypes";
 
-function CouponsTable({ coupons }) {
+interface CouponsTableProps {
+  coupons: Coupon[];
+}
+
+function CouponsTable({ coupons }: CouponsTableProps) {
   return (
     <div className="table__layout">
       <table>

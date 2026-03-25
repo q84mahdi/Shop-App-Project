@@ -2,21 +2,21 @@ import { editCouponApi } from "@/services/couponsServices";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
-export default function useEditCoupon(id) {
+export default function useEditCoupon() {
   const queryClient = useQueryClient();
 
-  const { isPending: isEditing, mutate: editCoupon } = useMutation({
+  return useMutation({
     mutationFn: editCouponApi,
 
-    onSuccess: ({ message }) => {
+    onSuccess: ({ message }, { id }) => {
       queryClient.invalidateQueries({ queryKey: ["single-coupon", id] });
       toast.success(message);
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در آپدیت کردن کد تخفیف");
+      const message =
+        error instanceof Error ? error.message : "خطا در آپدیت کردن کد تخفیف";
+      toast.error(message);
     },
   });
-
-  return { isEditing, editCoupon };
 }

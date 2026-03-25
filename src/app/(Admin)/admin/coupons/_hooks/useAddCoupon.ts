@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function useAddCoupon() {
   const queryClient = useQueryClient();
 
-  const { isPending: isAdding, mutate: addCoupon } = useMutation({
+  return useMutation({
     mutationFn: addCouponApi,
 
     onSuccess: ({ message }) => {
@@ -14,9 +14,9 @@ export default function useAddCoupon() {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در ثبت کد تخفیف جدید");
+      const message =
+        error instanceof Error ? error.message : "خطا در ثبت کد تخفیف جدید";
+      toast.error(message);
     },
   });
-
-  return { isAdding, addCoupon };
 }

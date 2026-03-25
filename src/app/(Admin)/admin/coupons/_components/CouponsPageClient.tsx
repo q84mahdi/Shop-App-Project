@@ -9,7 +9,8 @@ import Pagination from "@/ui/Pagination";
 function CouponsPageClient() {
   const searchParams = useSearchParams();
   const queries = searchParams.toString();
-  const { isLoading, coupons, pagination } = useGetCoupons(queries);
+  const { isLoading, data } = useGetCoupons(queries);
+  const { data: coupons, pagination } = data || {};
 
   return (
     <div>
@@ -27,7 +28,7 @@ function CouponsPageClient() {
 
       {!isLoading && coupons && coupons.length > 0 && (
         <div className="mt-6 flex items-center justify-center">
-          <Pagination pagination={pagination} />
+          <Pagination totalPages={pagination?.totalPages ?? 1} />
         </div>
       )}
     </div>

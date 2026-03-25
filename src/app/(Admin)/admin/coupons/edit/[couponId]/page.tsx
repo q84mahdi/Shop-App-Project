@@ -10,7 +10,8 @@ import { useGetCoupon } from "@/hooks/useGetCoupons";
 function EditCouponPage() {
   const params = useParams();
   const { couponId } = params;
-  const { isLoading, coupon } = useGetCoupon(couponId);
+  const { isLoading, data } = useGetCoupon(couponId as string);
+  const { coupon } = data || {};
 
   return (
     <div>

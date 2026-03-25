@@ -12,28 +12,59 @@ import { useRouter } from "next/navigation";
 import useEditCoupon from "../_hooks/useEditCoupon";
 import { CouponSchema } from "@/constants/validationSchemas";
 import { useGetProducts } from "@/hooks/useGetProducts";
+import { Coupon, CouponType } from "@/types/couponTypes";
+import { Product } from "@/types/productTypes";
 
-function CouponForm({ initialData = {}, isUpdating = false }) {
+type CouponFormProps =
+  | {
+      initialData?: undefined;
+      isUpdating?: false;
+    }
+  | {
+      initialData: Coupon;
+      isUpdating: true;
+    };
+
+interface CouponFormValues {
+  code: string;
+  amount: string;
+  usageLimit: string;
+  type: {
+    value: string;
+    label: string;
+  };
+  productIds: {
+    value: string;
+    label: string;
+  }[];
+  expireDate: Date;
+}
+
+function CouponForm({ initialData, isUpdating }: CouponFormProps) {
   const router = useRouter();
-  const { isLoading, products } = useGetProducts("limit=50");
-  const { isAdding, addCoupon } = useAddCoupon();
-  const { isEditing, editCoupon } = useEditCoupon();
+  const { isLoading, data: products } = useGetProducts("limit=50");
+  const { isPending: isAdding, mutate: addCoupon } = useAddCoupon();
+  const { isPending: isEditing, mutate: editCoupon } = useEditCoupon();
 
   const initialValues = isUpdating
     ? {
         code: initialData.code,
-        amount: initialData.amount,
-        usageLimit: initialData.usageLimit,
+        amount: initialData.amount.toString(),
+        usageLimit: initialData.usageLimit.toString(),
         type: {
           value: initialData.type,
           label: initialData.type === "percent" ? "درصدی" : "قیمت‌ ثابت",
         },
-        productIds: initialData.productIds.map((product) => {
-          return { value: product._id, label: product.title };
-        }),
-        expireDate: initialData.expireDate,
+        productIds: initialData.productIds.map(
+          (
+            product: Pick<Product, "_id" | "title" | "slug" | "imageLinkUrl">,
+          ) => {
+            return { value: product._id, label: product.title };
+          },
+        ),
+        expireDate: new Date(initialData.expireDate),
       }
-    : {};
+    : undefined;
 
   const {
     register,
@@ -47,7 +78,7 @@ function CouponForm({ initialData = {}, isUpdating = false }) {
     mode: "onTouched",
   });
 
-  const onSubmit = (values) => {
+  const onSubmit = (values: CouponFormValues) => {
     if (isUpdating) {
       if (!isDirty) return toast.error("لطفا حداقل یک فیلد را تغییر دهید.");
 
@@ -57,7 +88,8 @@ function CouponForm({ initialData = {}, isUpdating = false }) {
           id: initialData._id,
           data: {
             ...values,
-            type: values.type.value,
+            expireDate: values.expireDate.toString(),
+            type: values.type.value as CouponType,
             productIds: values.productIds.map((item) => item.value),
           },
         },
@@ -73,7 +105,8 @@ function CouponForm({ initialData = {}, isUpdating = false }) {
       addCoupon(
         {
           ...values,
-          type: values.type.value,
+          expireDate: values.expireDate.toString(),
+          type: values.type.value as CouponType,
           productIds: values.productIds.map((item) => item.value),
         },
         {
@@ -136,8 +169,8 @@ function CouponForm({ initialData = {}, isUpdating = false }) {
         name="productIds"
         placeholder="محصولات را انتخاب کنید."
         options={
-          !isLoading
-            ? products.map((product) => {
+          !isLoading && products
+            ? products.data.map((product) => {
                 return { value: product._id, label: product.title };
               })
             : []

@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 export default function useDeleteCoupon() {
   const queryClient = useQueryClient();
 
-  const { isPending: isDeleting, mutate: deleteCoupon } = useMutation({
+  return useMutation({
     mutationFn: deleteCouponApi,
 
     onSuccess: ({ message }) => {
@@ -14,9 +14,9 @@ export default function useDeleteCoupon() {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در حذف کد تخفیف");
+      const message =
+        error instanceof Error ? error.message : "خطا در حذف کد تخفیف";
+      toast.error(message);
     },
   });
-
-  return { isDeleting, deleteCoupon };
 }

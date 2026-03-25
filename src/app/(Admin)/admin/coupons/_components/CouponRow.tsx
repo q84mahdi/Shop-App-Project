@@ -8,8 +8,14 @@ import { CiEdit } from "react-icons/ci";
 import { FaCircleCheck, FaCircleXmark } from "react-icons/fa6";
 import { MdRemoveRedEye } from "react-icons/md";
 import DeleteCouponModal from "./DeleteCouponModal";
+import { Coupon } from "@/types/couponTypes";
 
-function CouponRow({ coupon, index }) {
+interface CouponRowProps {
+  coupon: Coupon;
+  index: number;
+}
+
+function CouponRow({ coupon, index }: CouponRowProps) {
   return (
     <tr>
       <td className="table__td">{toPersianNumbers(index + 1)}</td>

@@ -182,13 +182,23 @@ export const CouponSchema = yup
       .test("not-zero", "ظرفیت نمی‌تواند ۰ باشد.", (value) => value !== "0"),
 
     type: yup
-      .object()
+      .object({
+        value: yup.string().required(),
+        label: yup.string().required(),
+      })
       .typeError("نوع تخفیف الزامی است.")
       .required("نوع تخفیف الزامی است."),
 
     productIds: yup
       .array()
-      .of(yup.object().typeError("محصولات الزامی است."))
+      .of(
+        yup
+          .object({
+            value: yup.string().required(),
+            label: yup.string().required(),
+          })
+          .typeError("محصولات الزامی است."),
+      )
       .required("محصولات الزامی است.")
       .min(1, "حداقل یک محصول باید انتخاب شود."),
 
