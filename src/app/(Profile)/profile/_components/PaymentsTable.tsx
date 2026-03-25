@@ -1,9 +1,10 @@
 import { userPaymentsTHeads } from "@/constants/tableHeads";
 import PaymentRow from "./PaymentRow";
+import { UserPayment } from "@/types/authTypes";
 import { Payment } from "@/types/PaymentTypes";
 
 interface PaymentsTableProps {
-  payments: Payment[];
+  payments: UserPayment[] | Payment[];
 }
 
 function PaymentsTable({ payments }: PaymentsTableProps) {

@@ -6,6 +6,16 @@ import Link from "next/link";
 import { MouseEventHandler, useRef } from "react";
 import { GoArrowLeft } from "react-icons/go";
 
+interface DraggableContainer extends HTMLDivElement {
+  isDown: boolean;
+  startX: number;
+  startY: number;
+  scrollLeftStart: number;
+  scrollTopStart: number;
+  lastX: number;
+  lastY: number;
+}
+
 interface CardMenuProps {
   products: Product[];
   query: string;
@@ -13,7 +23,7 @@ interface CardMenuProps {
 }
 
 function CardMenu({ products, query, title }: CardMenuProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<DraggableContainer>(null);
   const velocity = useRef({ x: 0, y: 0 });
   const rafId = useRef<number | null>(null);
 

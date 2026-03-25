@@ -1,3 +1,4 @@
+import { UserPayment } from "@/types/authTypes";
 import { Payment } from "@/types/PaymentTypes";
 import {
   toPersianNumbers,
@@ -6,7 +7,7 @@ import {
 import toLocalDate from "@/utils/toLocalDate";
 
 interface PaymentRowProps {
-  payment: Payment;
+  payment: UserPayment | Payment;
   index: number;
 }
 
