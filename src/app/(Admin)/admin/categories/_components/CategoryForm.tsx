@@ -1,0 +1,144 @@
+"use client";
+
+import RHFTextField from "@/ui/RHFTextField";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
+import SvgLoaderComponent from "@/ui/SvgLoaderComponent";
+import RHFSelect from "@/ui/RHFSelect";
+import RHFTextarea from "@/ui/RHFTextarea";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import useAddCategory from "../_hooks/useAddCategory";
+import useEditCategory from "../_hooks/useEditCategory";
+import { CategorySchema } from "@/constants/validationSchemas";
+import { Category } from "@/types/categoryTypes";
+
+interface CategoryFormValues {
+  title: string;
+  englishTitle: string;
+  type: {
+    value: string;
+    label: string;
+  };
+  description: string;
+}
+
+type CategoryFormProps =
+  | {
+      initialData?: undefined;
+      isUpdating?: false;
+    }
+  | {
+      initialData: Category;
+      isUpdating: true;
+    };
+
+function CategoryForm({ initialData, isUpdating }: CategoryFormProps) {
+  const router = useRouter();
+  const { isPending: isAdding, mutate: addCategory } = useAddCategory();
+  const { isPending: isEditing, mutate: editCategory } = useEditCategory();
+
+  const initialValues = isUpdating
+    ? {
+        title: initialData?.title,
+        englishTitle: initialData?.englishTitle,
+        type: {
+          value: initialData.type,
+          label: "محصول",
+        },
+        description: initialData?.description,
+      }
+    : undefined;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    control,
+    formState: { errors, isDirty },
+  } = useForm<CategoryFormValues>({
+    defaultValues: initialValues,
+    resolver: yupResolver(CategorySchema),
+    mode: "onTouched",
+  });
+
+  const onSubmit = (values: CategoryFormValues) => {
+    if (isUpdating) {
+      if (!isDirty) return toast.error("لطفا حداقل یک فیلد را تغییر دهید.");
+
+      //  Handle edit category
+      editCategory(
+        { id: initialData._id, data: { ...values, type: values.type.value } },
+        {
+          onSuccess: () => {
+            reset();
+            router.push("/admin/categories");
+          },
+        },
+      );
+    } else {
+      //  Handle add category
+      addCategory(
+        { ...values, type: values.type.value },
+        {
+          onSuccess: () => {
+            reset();
+            router.push("/admin/categories");
+          },
+        },
+      );
+    }
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="formLayout grid w-full grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-3"
+    >
+      <RHFTextField
+        label="عنوان"
+        register={register}
+        errors={errors}
+        name="title"
+        isRequired
+      />
+
+      <RHFTextField
+        label="عنوان انگلیسی"
+        register={register}
+        errors={errors}
+        name="englishTitle"
+        dir="ltr"
+        isRequired
+      />
+
+      <RHFSelect
+        label="نوع"
+        control={control}
+        placeholder="یکی از گزینه ها را انتخاب کنید."
+        name="type"
+        options={[{ value: "product", label: "محصول" }]}
+        isRequired
+      />
+
+      <RHFTextarea
+        label="توضیحات"
+        register={register}
+        errors={errors}
+        name="description"
+        rows={5}
+        className="col-span-1 sm:col-span-2 xl:col-span-3"
+        isRequired
+      />
+
+      <button
+        type="submit"
+        disabled={isAdding || isEditing}
+        className={`btn ${isAdding || isEditing ? "btn--outline" : "btn--primary"} mt-2 self-center justify-self-start px-6 sm:col-span-2 sm:px-8 lg:px-14 xl:col-span-3`}
+      >
+        {isAdding || isEditing ? <SvgLoaderComponent /> : "ثبت دسته‌بندی‌"}
+      </button>
+    </form>
+  );
+}
+export default CategoryForm;

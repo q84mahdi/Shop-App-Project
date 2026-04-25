@@ -1,0 +1,98 @@
+"use client";
+
+import RHFTextField from "@/ui/RHFTextField";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
+import useUpdateProfile from "../_hooks/useUpdateProfile";
+import toast from "react-hot-toast";
+import SvgLoaderComponent from "@/ui/SvgLoaderComponent";
+import { UserInfoSchema } from "@/constants/validationSchemas";
+import { User } from "@/types/authTypes";
+
+interface UserInfoFormProps {
+  user: User;
+}
+
+interface UserInfoFormValues {
+  phoneNumber: string;
+  email: string;
+  name: string;
+  biography?: string;
+}
+
+function UserInfoForm({ user }: UserInfoFormProps) {
+  const defaultValues = {
+    phoneNumber: user.phoneNumber,
+    email: user.email,
+    name: user.name,
+    biography: user.biography,
+  };
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isDirty },
+  } = useForm<UserInfoFormValues>({
+    defaultValues,
+    resolver: yupResolver(UserInfoSchema),
+    mode: "onTouched",
+  });
+
+  const { isPending: isUpdating, mutate: updateProfile } = useUpdateProfile();
+
+  const onSubmit = (values: UserInfoFormValues) => {
+    if (!isDirty) return toast.error("لطفا حداقل یک فیلد را تغییر دهید.");
+
+    updateProfile(values);
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="formLayout grid w-full grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2"
+    >
+      <RHFTextField
+        label="شماره موبایل"
+        register={register}
+        errors={errors}
+        name="phoneNumber"
+        dir="ltr"
+        isRequired
+      />
+
+      <RHFTextField
+        label="ایمیل"
+        register={register}
+        errors={errors}
+        name="email"
+        dir="ltr"
+        type="email"
+        isRequired
+      />
+
+      <RHFTextField
+        label="نام کاربری"
+        register={register}
+        errors={errors}
+        name="name"
+        isRequired
+      />
+
+      <RHFTextField
+        label="بیوگرافی"
+        register={register}
+        errors={errors}
+        name="biography"
+      />
+
+      <button
+        type="submit"
+        disabled={isUpdating}
+        className={`btn ${isUpdating ? "btn--outline" : "btn--primary"} mt-2 self-center justify-self-start px-6 sm:px-8 lg:px-14`}
+      >
+        {isUpdating ? <SvgLoaderComponent /> : "تایید اطلاعات"}
+      </button>
+    </form>
+  );
+}
+export default UserInfoForm;
