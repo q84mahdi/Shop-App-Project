@@ -109,7 +109,7 @@ export default async function Home() {
       {/* Last Products */}
       <CardMenu
         products={lastProducts}
-        query={"category=mobile"}
+        query={"order=desc"}
         title={"جدیدترین محصولات"}
       />
 
@@ -121,7 +121,7 @@ export default async function Home() {
       {/* Popular Products */}
       <CardMenu
         products={popularProducts}
-        query={"category=laptop"}
+        query={"order=popular"}
         title={"محبوب‌ترین محصولات"}
       />
     </div>
