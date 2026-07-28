@@ -15,11 +15,15 @@ export const metadata = {
 };
 
 export async function generateStaticParams() {
-  const { data: products } = await getProductsApi();
+  try {
+    const { data: products } = await getProductsApi();
 
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
+    return products.map((product) => ({
+      slug: product.slug,
+    }));
+  } catch {
+    return [];
+  }
 }
 
 interface ProductItemPageProps {
